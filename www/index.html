@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Арт-Бюджет 50/50</title>
+  <title>Бюджет 50/50</title>
   <style>
     :root {
       color-scheme: dark;
@@ -1232,10 +1232,7 @@
             <circle cx="16.5" cy="10.5" r="1.2" fill="currentColor"/>
           </svg>
         </div>
-        <div class="brand-text">
-          <h1>Арт-Бюджет 50/50 <span class="version-pill" id="headerVersionPill" title="Облачное автообновление">v1.1.1</span></h1>
-          <p>Учёт заработка и трат с карты жены</p>
-        </div>
+        <span class="version-pill" id="headerVersionPill" title="Облачное автообновление">v1.1.2</span>
       </div>
 
       <div class="top-actions">
@@ -1249,7 +1246,7 @@
     <section class="hero-card">
       <div class="hero-top">
         <div class="hero-label">
-          <span>💳 Всего остаток на её карте</span>
+          <span>💳 Всего остаток на карте</span>
         </div>
         <span class="rule-badge">Формула 50 / 50</span>
       </div>
@@ -1273,10 +1270,9 @@
         <div>
           <div class="bucket-header">
             <div class="bucket-icon">🏠</div>
-            <span class="bucket-share-pill">50% Семья</span>
+            <span class="bucket-share-pill">Семья</span>
           </div>
-          <div class="bucket-title">На быт и семью</div>
-          <div class="bucket-subtitle">Дом, еда, холсты и краски</div>
+          <div class="bucket-title" style="margin-bottom: 10px;">На быт и семью</div>
           <div class="bucket-available-label">Доступно взять:</div>
           <div class="bucket-amount" id="familyAvailableVal">0 ₽</div>
           <div class="bucket-progress-track">
@@ -1303,11 +1299,10 @@
         <div>
           <div class="bucket-header">
             <div class="bucket-icon">🎨</div>
-            <span class="bucket-share-pill">50% Личное</span>
+            <span class="bucket-share-pill">Личное</span>
           </div>
-          <div class="bucket-title">Личное жены</div>
-          <div class="bucket-subtitle">Её хотелки, уход, подруги</div>
-          <div class="bucket-available-label">Её личный остаток:</div>
+          <div class="bucket-title" style="margin-bottom: 10px;">Личное</div>
+          <div class="bucket-available-label">Личный остаток:</div>
           <div class="bucket-amount" id="personalAvailableVal">0 ₽</div>
           <div class="bucket-progress-track">
             <div class="bucket-progress-bar" id="personalProgressBar" style="width: 100%;"></div>
@@ -1318,24 +1313,16 @@
               <span id="personalAllocatedVal">0 ₽</span>
             </div>
             <div class="bucket-meta-row">
-              <span>Потрачено ей:</span>
+              <span>Потрачено:</span>
               <span id="personalSpentVal">0 ₽</span>
             </div>
           </div>
         </div>
         <button class="bucket-quick-spend" id="btnQuickPersonal">
-          <span>− Записать её трату</span>
+          <span>− Записать трату</span>
         </button>
       </div>
     </section>
-
-    <!-- SMART ADVISOR BANNER -->
-    <div class="advisor-banner" id="advisorBanner">
-      <span class="advisor-icon" id="advisorIcon">💡</span>
-      <div class="advisor-text" id="advisorText">
-        Добавьте первый заработок от рисования — сумма автоматически разделится <strong>50% на быт</strong> и <strong>50% на личное</strong> без переводов между картами.
-      </div>
-    </div>
 
     <!-- TRANSACTION HISTORY -->
     <section>
@@ -1411,23 +1398,23 @@
         <!-- 50/50 Preview (Visible only for Income) -->
         <div class="split-preview-box" id="splitPreviewBox">
           <div class="split-preview-item family">
-            <span class="lbl">🏠 В копилку семьи (+50%):</span>
+            <span class="lbl">🏠 На быт и семью (+50%):</span>
             <span class="val" id="previewFamilyHalf">+0 ₽</span>
           </div>
           <div class="split-preview-item personal">
-            <span class="lbl">🎨 На личное жене (+50%):</span>
+            <span class="lbl">🎨 На личное (+50%):</span>
             <span class="val" id="previewPersonalHalf">+0 ₽</span>
           </div>
         </div>
 
         <div class="form-group">
-          <label class="form-label">Быстрый выбор категории</label>
-          <div class="chips-wrap" id="quickChipsContainer"></div>
+          <label class="form-label">Комментарий</label>
+          <div class="chips-wrap" id="quickChipsContainer" style="display: none;"></div>
           <input
             type="text"
             id="txNoteInput"
             class="text-input"
-            placeholder="Описание (например: Картина на заказ)"
+            placeholder="Комментарий (необязательно)"
             maxlength="80"
           />
         </div>
@@ -1452,7 +1439,7 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label">Валюта карты жены</label>
+        <label class="form-label">Валюта карты</label>
         <div class="currency-grid" id="currencyGrid">
           <button type="button" class="curr-option" data-curr="₽">₽ RUB</button>
           <button type="button" class="curr-option" data-curr="$">$ USD</button>
@@ -1470,7 +1457,7 @@
         <div class="ota-box">
           <div class="ota-top-row">
             <div class="ota-title">☁️ Версия приложения</div>
-            <span class="ota-badge" id="otaVersionBadge">v1.1.1 (#3)</span>
+            <span class="ota-badge" id="otaVersionBadge">v1.1.2 (#4)</span>
           </div>
           <div class="ota-status" id="otaStatusText">
             Автопроверка при запуске включена. Все записи бюджета сохраняются при обновлении.
@@ -1495,7 +1482,7 @@
         <label class="form-label">Управление данными</label>
         <div class="settings-actions">
           <button type="button" class="sec-btn" id="btnCopyReportModal">
-            <span>📋 Скопировать текстовую сводку для жены</span>
+            <span>📋 Скопировать текстовую сводку</span>
             <span>→</span>
           </button>
           <button type="button" class="sec-btn" id="btnExportBackup">
@@ -1520,31 +1507,13 @@
     (function () {
       const STORAGE_KEY = 'art_budget_50_50_v1';
       const OTA_REPO_KEY = 'art_budget_ota_repo_v1';
-      const APP_VERSION_CODE = 3;
-      const APP_VERSION_NAME = '1.1.1';
+      const APP_VERSION_CODE = 4;
+      const APP_VERSION_NAME = '1.1.2';
 
       const QUICK_TAGS = {
-        income: [
-          '🎨 Картина на заказ',
-          '🖼️ Продажа готовой картины',
-          '✏️ Иллюстрация / Арт',
-          '👩‍🎨 Портрет на заказ',
-          '🖌️ Роспись / Дизайн'
-        ],
-        family: [
-          '🛒 Продукты и дом',
-          '🖼️ Холсты, краски, кисти',
-          '🍕 Доставка / Кафе вдвоём',
-          '💡 Коммуналка / Быт',
-          '🎁 Общая покупка в дом'
-        ],
-        personal: [
-          '💄 Косметика и уход',
-          '👗 Одежда и обувь',
-          '☕ Кафе / Посиделки с подругами',
-          '🎀 Личные хотелки',
-          '🎁 Подарки'
-        ]
+        income: [],
+        family: [],
+        personal: []
       };
 
       let state = {
@@ -1563,7 +1532,15 @@
             if (parsed && Array.isArray(parsed.transactions)) {
               state.currency = parsed.currency || '₽';
               state.theme = parsed.theme || 'dark';
-              state.transactions = parsed.transactions;
+              state.transactions = parsed.transactions.map(tx => {
+                if (tx && tx.type === 'personal' && /^Личная трата\s+/i.test(tx.note || '')) {
+                  return { ...tx, note: 'Личная трата' };
+                }
+                if (tx && tx.type === 'income' && /^Заказ\s+/i.test(tx.note || '')) {
+                  return { ...tx, note: 'Доход 50/50' };
+                }
+                return tx;
+              });
             }
           }
         } catch (e) {
@@ -1696,23 +1673,6 @@
           : 0;
         document.getElementById('personalProgressBar').style.width = `${perPct}%`;
 
-        // Smart Advisor Banner
-        const advIcon = document.getElementById('advisorIcon');
-        const advText = document.getElementById('advisorText');
-        if (state.transactions.length === 0) {
-          advIcon.textContent = '💡';
-          advText.innerHTML = 'Нажмите <strong>«＋ Заработок (50/50)»</strong> внизу экрана, когда жене придёт оплата за картину. Приложение само разделит сумму пополам на Быт и Личное.';
-        } else if (totals.familyAvailableCents < 0 && totals.personalAvailableCents >= 0) {
-          advIcon.textContent = '⚖️';
-          advText.innerHTML = `На быт и семью взято на <strong>${formatMoney(Math.abs(totals.familyAvailableCents))}</strong> больше семейного лимита (авансом из её половины). Следующий заказ автоматически выровняет баланс.`;
-        } else if (totals.personalAvailableCents < 0 && totals.familyAvailableCents >= 0) {
-          advIcon.textContent = '🎨';
-          advText.innerHTML = `Жена потратила на личное на <strong>${formatMoney(Math.abs(totals.personalAvailableCents))}</strong> больше своего лимита. Со следующего заказа эта сумма перекроется автоматически.`;
-        } else {
-          advIcon.textContent = '✅';
-          advText.innerHTML = `Баланс в полном порядке: с её карты можно смело брать до <strong>${formatMoney(totals.familyAvailableCents)}</strong> на семью/краски, а <strong>${formatMoney(totals.personalAvailableCents)}</strong> — неприкосновенно её личные.`;
-        }
-
         // Modal currency sign
         document.getElementById('modalCurrencySign').textContent = state.currency;
 
@@ -1749,7 +1709,7 @@
             <div class="empty-state">
               <div class="empty-state-icon">🎨</div>
               <h3>Пока нет записей</h3>
-              <p>Добавьте доход от картины или запишите трату с карты на быт или на личное.</p>
+              <p>Добавьте доход или запишите трату на быт или на личное.</p>
             </div>
           `;
           return;
@@ -1818,19 +1778,19 @@
         submitBtn.className = `submit-btn ${type}`;
 
         if (type === 'income') {
-          labelEl.textContent = 'Сумма заработка с рисования (делится 50/50)';
+          labelEl.textContent = 'Сумма заработка (делится 50/50)';
           splitBox.style.display = 'grid';
-          noteInput.placeholder = 'Например: Картина на заказ';
+          noteInput.placeholder = 'Комментарий (необязательно)';
           submitBtn.textContent = isEditing ? 'Сохранить изменения' : 'Добавить заработок 50/50';
         } else if (type === 'family') {
-          labelEl.textContent = 'Сколько взяли с её карты на быт / семью / краски';
+          labelEl.textContent = 'Сумма траты на быт и семью';
           splitBox.style.display = 'none';
-          noteInput.placeholder = 'Например: Продукты домой / Холсты и краски';
+          noteInput.placeholder = 'Комментарий (необязательно)';
           submitBtn.textContent = isEditing ? 'Сохранить изменения' : 'Списать из бюджета «Быт и Семья»';
         } else {
-          labelEl.textContent = 'Сколько она потратила с карты на личное';
+          labelEl.textContent = 'Сумма траты на личное';
           splitBox.style.display = 'none';
-          noteInput.placeholder = 'Например: Косметика / Кафе с подругой';
+          noteInput.placeholder = 'Комментарий (необязательно)';
           submitBtn.textContent = isEditing ? 'Сохранить изменения' : 'Списать из бюджета «Личное»';
         }
 
@@ -1921,11 +1881,11 @@
       function buildTextSummary() {
         const t = computeTotals();
         return [
-          '🎨 Арт-Бюджет 50/50 (Карта жены):',
+          '📊 Бюджет 50/50:',
           `💳 Всего остаток на карте: ${formatMoney(t.totalCardBalanceCents)}`,
           `🏠 Доступно на быт и семью (50%): ${formatMoney(t.familyAvailableCents)} (потрачено: ${formatMoney(t.familySpentCents)})`,
-          `🛍️ Доступно на личное жене (50%): ${formatMoney(t.personalAvailableCents)} (потрачено: ${formatMoney(t.personalSpentCents)})`,
-          `📈 Всего заработано рисованием: ${formatMoney(t.totalEarnedCents)}`
+          `🛍️ Доступно на личное (50%): ${formatMoney(t.personalAvailableCents)} (потрачено: ${formatMoney(t.personalSpentCents)})`,
+          `📈 Всего заработано: ${formatMoney(t.totalEarnedCents)}`
         ].join('\n');
       }
 
@@ -1995,8 +1955,8 @@
           const amountCents = toCents(rawVal);
           const noteRaw = document.getElementById('txNoteInput').value.trim();
           const defaultNote = currentModalType === 'income'
-            ? 'Заказ по рисованию'
-            : (currentModalType === 'family' ? 'Трата на быт и семью' : 'Личная трата жены');
+            ? 'Доход 50/50'
+            : (currentModalType === 'family' ? 'Трата на быт' : 'Личная трата');
           const note = noteRaw || defaultNote;
 
           const editId = document.getElementById('txEditId').value;
