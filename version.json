@@ -1,0 +1,6 @@
+{
+  "versionCode": 2,
+  "versionName": "1.1.0",
+  "updatedAt": "2026-11-28T01:25:00+03:00",
+  "changelog": "Добавлено облачное OTA-автообновление через GitHub Pages"
+}

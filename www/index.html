@@ -1,0 +1,2270 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Арт-Бюджет 50/50</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-primary: #0f111a;
+      --bg-secondary: #171a27;
+      --bg-card: #1d2132;
+      --bg-card-hover: #24293d;
+      --bg-glass: rgba(29, 33, 50, 0.86);
+      --text-primary: #f4f6fb;
+      --text-secondary: #9aa3bc;
+      --text-muted: #68718d;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+
+      /* Акценты: Доход, Семья/Быт, Личное */
+      --income-color: #8b5cf6;
+      --income-glow: rgba(139, 92, 246, 0.28);
+      --income-bg: rgba(139, 92, 246, 0.13);
+
+      --family-color: #10b981;
+      --family-light: #34d399;
+      --family-glow: rgba(16, 185, 129, 0.25);
+      --family-bg: rgba(16, 185, 129, 0.12);
+      --family-grad: linear-gradient(135deg, rgba(16, 185, 129, 0.22) 0%, rgba(5, 150, 105, 0.07) 100%);
+
+      --personal-color: #f43f5e;
+      --personal-light: #fb7185;
+      --personal-glow: rgba(244, 63, 94, 0.25);
+      --personal-bg: rgba(244, 63, 94, 0.12);
+      --personal-grad: linear-gradient(135deg, rgba(244, 63, 94, 0.22) 0%, rgba(225, 29, 72, 0.07) 100%);
+
+      --warning-color: #f59e0b;
+      --danger-color: #ef4444;
+      --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.42);
+      --shadow-card: 0 6px 18px rgba(0, 0, 0, 0.26);
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg-primary: #f3f5fa;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafd;
+      --bg-glass: rgba(255, 255, 255, 0.9);
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #8892a6;
+      --border-subtle: rgba(17, 24, 39, 0.08);
+      --border-strong: rgba(17, 24, 39, 0.15);
+
+      --income-color: #7c3aed;
+      --income-glow: rgba(124, 58, 237, 0.2);
+      --income-bg: rgba(124, 58, 237, 0.1);
+
+      --family-color: #059669;
+      --family-light: #10b981;
+      --family-glow: rgba(5, 150, 105, 0.18);
+      --family-bg: rgba(16, 185, 129, 0.11);
+      --family-grad: linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(16, 185, 129, 0.04) 100%);
+
+      --personal-color: #e11d48;
+      --personal-light: #f43f5e;
+      --personal-glow: rgba(225, 29, 72, 0.18);
+      --personal-bg: rgba(244, 63, 94, 0.11);
+      --personal-grad: linear-gradient(135deg, rgba(244, 63, 94, 0.16) 0%, rgba(244, 63, 94, 0.04) 100%);
+
+      --shadow-lg: 0 14px 32px rgba(17, 24, 39, 0.12);
+      --shadow-card: 0 4px 16px rgba(17, 24, 39, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input, textarea {
+      user-select: text;
+    }
+
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-bottom: 132px;
+    }
+
+    .app-container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 14px 16px 24px;
+    }
+
+    /* TOP HEADER */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 55%, #10b981 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(139, 92, 246, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-logo svg {
+      width: 22px;
+      height: 22px;
+      color: #fff;
+    }
+
+    .brand-text h1 {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .brand-text p {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.2s ease;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* HERO CARD: TOTAL ON HER CARD */
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -50px;
+      width: 170px;
+      height: 170px;
+      background: radial-gradient(circle, var(--income-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .hero-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rule-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--income-bg);
+      color: var(--income-color);
+      border: 1px solid rgba(139, 92, 246, 0.25);
+    }
+
+    .hero-balance {
+      font-size: 31px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-stats-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .hero-stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hero-stat-item span.val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* TWO ENVELOPES GRID (50/50 BUCKETS) */
+    .buckets-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .bucket-card {
+      border-radius: var(--radius-xl);
+      padding: 15px 14px 14px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s ease;
+    }
+
+    .bucket-card.family {
+      background: var(--family-grad), var(--bg-card);
+      border-color: rgba(16, 185, 129, 0.28);
+    }
+
+    .bucket-card.personal {
+      background: var(--personal-grad), var(--bg-card);
+      border-color: rgba(244, 63, 94, 0.28);
+    }
+
+    .bucket-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .bucket-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+    }
+
+    .bucket-card.family .bucket-icon {
+      background: var(--family-bg);
+      color: var(--family-light);
+    }
+
+    .bucket-card.personal .bucket-icon {
+      background: var(--personal-bg);
+      color: var(--personal-light);
+    }
+
+    .bucket-share-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 99px;
+    }
+
+    .bucket-card.family .bucket-share-pill {
+      background: var(--family-bg);
+      color: var(--family-light);
+    }
+
+    .bucket-card.personal .bucket-share-pill {
+      background: var(--personal-bg);
+      color: var(--personal-light);
+    }
+
+    .bucket-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 3px;
+    }
+
+    .bucket-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .bucket-available-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-secondary);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .bucket-amount {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+
+    .bucket-card.family .bucket-amount {
+      color: var(--family-light);
+    }
+
+    .bucket-card.personal .bucket-amount {
+      color: var(--personal-light);
+    }
+
+    .bucket-amount.negative {
+      color: var(--warning-color) !important;
+    }
+
+    .bucket-progress-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(128, 128, 128, 0.18);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .bucket-progress-bar {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bucket-card.family .bucket-progress-bar {
+      background: linear-gradient(90deg, #059669, #34d399);
+    }
+
+    .bucket-card.personal .bucket-progress-bar {
+      background: linear-gradient(90deg, #e11d48, #fb7185);
+    }
+
+    .bucket-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bucket-meta-row {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .bucket-quick-spend {
+      margin-top: 11px;
+      width: 100%;
+      min-height: 36px;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .bucket-Quick:active, .bucket-quick-spend:active {
+      transform: scale(0.96);
+    }
+
+    .bucket-card.family .bucket-quick-spend {
+      background: rgba(16, 185, 129, 0.18);
+      color: var(--family-light);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .bucket-card.personal .bucket-quick-spend {
+      background: rgba(244, 63, 94, 0.18);
+      color: var(--personal-light);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+    }
+
+    /* STATUS ADVISOR BANNER */
+    .advisor-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--text-secondary);
+    }
+
+    .advisor-icon {
+      font-size: 18px;
+      line-height: 1;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    .advisor-text strong {
+      color: var(--text-primary);
+    }
+
+    /* HISTORY SECTION */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .filter-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      padding: 8px 4px;
+      border-radius: 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill.active {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      border-color: var(--text-primary);
+    }
+
+    .tx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .tx-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: background 0.15s ease, transform 0.12s ease;
+      cursor: pointer;
+    }
+
+    .tx-item:active {
+      transform: scale(0.985);
+      background: var(--bg-card-hover);
+    }
+
+    .tx-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .tx-badge-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .tx-badge-icon.income {
+      background: var(--income-bg);
+      color: var(--income-color);
+    }
+
+    .tx-badge-icon.family {
+      background: var(--family-bg);
+      color: var(--family-light);
+    }
+
+    .tx-badge-icon.personal {
+      background: var(--personal-bg);
+      color: var(--personal-light);
+    }
+
+    .tx-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .tx-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+
+    .tx-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tx-split-hint {
+      font-size: 10.5px;
+      color: var(--income-color);
+      background: var(--income-bg);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .tx-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .tx-amount {
+      font-size: 15px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tx-amount.income {
+      color: #a78bfa;
+    }
+    [data-theme="light"] .tx-amount.income {
+      color: #7c3aed;
+    }
+
+    .tx-amount.family {
+      color: var(--family-light);
+    }
+
+    .tx-amount.personal {
+      color: var(--personal-light);
+    }
+
+    .tx-type-label {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 30px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    .empty-state-icon {
+      font-size: 34px;
+      margin-bottom: 8px;
+    }
+
+    .empty-state h3 {
+      font-size: 15px;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+
+    .empty-state p {
+      font-size: 12.5px;
+      line-height: 1.45;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+
+    /* FLOATING BOTTOM ACTION DOCK */
+    .bottom-dock-wrap {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding: 10px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+      background: linear-gradient(180deg, transparent 0%, var(--bg-primary) 35%);
+      pointer-events: none;
+    }
+
+    .bottom-dock {
+      max-width: 460px;
+      margin: 0 auto;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1fr;
+      gap: 7px;
+      box-shadow: var(--shadow-lg);
+      pointer-events: auto;
+    }
+
+    .dock-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 11px 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      transition: transform 0.12s ease, filter 0.15s ease;
+      line-height: 1.15;
+    }
+
+    .dock-btn:active {
+      transform: scale(0.94);
+    }
+
+    .dock-btn span.dock-icon {
+      font-size: 16px;
+    }
+
+    .dock-btn.add-income {
+      background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.38);
+    }
+
+    .dock-btn.spend-family {
+      background: var(--family-bg);
+      color: var(--family-light);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+    }
+
+    .dock-btn.spend-personal {
+      background: var(--personal-bg);
+      color: var(--personal-light);
+      border: 1px solid rgba(244, 63, 94, 0.32);
+    }
+
+    /* MODAL SHEET */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 13, 0.68);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      z-index: 100;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-strong);
+      border-radius: 26px 26px 0 0;
+      padding: 16px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+      transform: translateY(100%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open .modal-sheet {
+      transform: translateY(0);
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      background: var(--border-strong);
+      border-radius: 99px;
+      margin: 0 auto 14px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* TYPE SWITCHER INSIDE MODAL */
+    .type-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-primary);
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .type-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .type-tab.active.income {
+      background: var(--income-color);
+      color: #fff;
+    }
+
+    .type-tab.active.family {
+      background: var(--family-color);
+      color: #fff;
+    }
+
+    .type-tab.active.personal {
+      background: var(--personal-color);
+      color: #fff;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .amount-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .amount-input {
+      width: 100%;
+      background: var(--bg-primary);
+      border: 2px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 13px 48px 13px 16px;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-primary);
+      outline: none;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.15s ease;
+    }
+
+    .amount-input:focus {
+      border-color: var(--income-color);
+    }
+
+    .amount-currency {
+      position: absolute;
+      right: 16px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* LIVE 50/50 SPLIT PREVIEW BOX */
+    .split-preview-box {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .split-preview-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .split-preview-item span.lbl {
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .split-preview-item span.val {
+      font-size: 15px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .split-preview-item.family span.val {
+      color: var(--family-light);
+    }
+
+    .split-preview-item.personal span.val {
+      color: var(--personal-light);
+    }
+
+    /* QUICK TAG CHIPS */
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-primary);
+      color: var(--text-secondary);
+      padding: 6px 11px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .chip-btn:active, .chip-btn.selected {
+      background: var(--bg-card-hover);
+      color: var(--text-primary);
+      border-color: var(--text-secondary);
+    }
+
+    .text-input {
+      width: 100%;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--income-color);
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 15px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+      margin-top: 4px;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    .submit-btn.income {
+      background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+    }
+
+    .submit-btn.family {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+
+    .submit-btn.personal {
+      background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+    }
+
+    .delete-tx-btn {
+      width: 100%;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.1);
+      color: #f87171;
+      border-radius: 13px;
+      padding: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    /* SETTINGS / TOOLS MODAL */
+    .currency-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .curr-option {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      padding: 10px 6px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .curr-option.active {
+      border-color: var(--income-color);
+      background: var(--income-bg);
+      color: var(--income-color);
+    }
+
+    .settings-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .sec-btn {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      padding: 12px 14px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sec-btn.danger {
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .version-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 99px;
+      background: var(--income-bg);
+      color: var(--income-color);
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      vertical-align: middle;
+      cursor: pointer;
+    }
+
+    .ota-box {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 15px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+    }
+
+    .ota-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .ota-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ota-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: var(--family-bg);
+      color: var(--family-light);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    .ota-status {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    .ota-repo-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+
+    .ota-repo-input {
+      flex: 1;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--text-primary);
+      outline: none;
+      font-family: monospace;
+    }
+
+    .ota-check-btn {
+      width: 100%;
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      background: var(--income-bg);
+      color: var(--text-primary);
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .ota-check-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 92px;
+      left: 50%;
+      transform: translateX(-50%) translateY(40px);
+      opacity: 0;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      z-index: 200;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast">Сохранено</div>
+
+  <div class="app-container">
+    <!-- HEADER -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c1.38 0 2.5-1.12 2.5-2.5 0-.62-.23-1.2-.62-1.65-.37-.42-.63-.98-.63-1.6 0-1.38 1.12-2.5 2.5-2.5H17c2.76 0 5-2.24 5-5 0-4.97-4.48-8.75-10-8.75z"/>
+            <circle cx="7.5" cy="10.5" r="1.2" fill="currentColor"/>
+            <circle cx="12" cy="7.5" r="1.2" fill="currentColor"/>
+            <circle cx="16.5" cy="10.5" r="1.2" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Арт-Бюджет 50/50 <span class="version-pill" id="headerVersionPill" title="Облачное автообновление">v1.1.0</span></h1>
+          <p>Учёт заработка и трат с карты жены</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="btnShareSummary" title="Скопировать отчёт">📋</button>
+        <button class="icon-btn" id="btnTheme" title="Сменить тему">🌙</button>
+        <button class="icon-btn" id="btnSettings" title="Валюта и настройки">⚙️</button>
+      </div>
+    </header>
+
+    <!-- HERO: TOTAL CARD REMAINDER -->
+    <section class="hero-card">
+      <div class="hero-top">
+        <div class="hero-label">
+          <span>💳 Всего остаток на её карте</span>
+        </div>
+        <span class="rule-badge">Формула 50 / 50</span>
+      </div>
+      <div class="hero-balance" id="totalCardBalance">0 ₽</div>
+      <div class="hero-stats-row">
+        <div class="hero-stat-item">
+          <span>Всего заработано</span>
+          <span class="val" id="totalEarnedVal">0 ₽</span>
+        </div>
+        <div class="hero-stat-item" style="text-align: right;">
+          <span>Всего потрачено с карты</span>
+          <span class="val" id="totalSpentVal">0 ₽</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TWO 50/50 ENVELOPES -->
+    <section class="buckets-grid">
+      <!-- FAMILY & HOME 50% -->
+      <div class="bucket-card family">
+        <div>
+          <div class="bucket-header">
+            <div class="bucket-icon">🏠</div>
+            <span class="bucket-share-pill">50% Семья</span>
+          </div>
+          <div class="bucket-title">На быт и семью</div>
+          <div class="bucket-subtitle">Дом, еда, холсты и краски</div>
+          <div class="bucket-available-label">Доступно взять:</div>
+          <div class="bucket-amount" id="familyAvailableVal">0 ₽</div>
+          <div class="bucket-progress-track">
+            <div class="bucket-progress-bar" id="familyProgressBar" style="width: 100%;"></div>
+          </div>
+          <div class="bucket-meta">
+            <div class="bucket-meta-row">
+              <span>Начислено (50%):</span>
+              <span id="familyAllocatedVal">0 ₽</span>
+            </div>
+            <div class="bucket-meta-row">
+              <span>Взято на быт:</span>
+              <span id="familySpentVal">0 ₽</span>
+            </div>
+          </div>
+        </div>
+        <button class="bucket-quick-spend" id="btnQuickFamily">
+          <span>− Записать трату на быт</span>
+        </button>
+      </div>
+
+      <!-- PERSONAL 50% -->
+      <div class="bucket-card personal">
+        <div>
+          <div class="bucket-header">
+            <div class="bucket-icon">🎨</div>
+            <span class="bucket-share-pill">50% Личное</span>
+          </div>
+          <div class="bucket-title">Личное жены</div>
+          <div class="bucket-subtitle">Её хотелки, уход, подруги</div>
+          <div class="bucket-available-label">Её личный остаток:</div>
+          <div class="bucket-amount" id="personalAvailableVal">0 ₽</div>
+          <div class="bucket-progress-track">
+            <div class="bucket-progress-bar" id="personalProgressBar" style="width: 100%;"></div>
+          </div>
+          <div class="bucket-meta">
+            <div class="bucket-meta-row">
+              <span>Начислено (50%):</span>
+              <span id="personalAllocatedVal">0 ₽</span>
+            </div>
+            <div class="bucket-meta-row">
+              <span>Потрачено ей:</span>
+              <span id="personalSpentVal">0 ₽</span>
+            </div>
+          </div>
+        </div>
+        <button class="bucket-quick-spend" id="btnQuickPersonal">
+          <span>− Записать её трату</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SMART ADVISOR BANNER -->
+    <div class="advisor-banner" id="advisorBanner">
+      <span class="advisor-icon" id="advisorIcon">💡</span>
+      <div class="advisor-text" id="advisorText">
+        Добавьте первый заработок от рисования — сумма автоматически разделится <strong>50% на быт</strong> и <strong>50% на личное</strong> без переводов между картами.
+      </div>
+    </div>
+
+    <!-- TRANSACTION HISTORY -->
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">История операций</h2>
+        <span style="font-size: 12px; color: var(--text-muted);" id="txCountLabel">0 записей</span>
+      </div>
+
+      <div class="filter-pills">
+        <button class="filter-pill active" data-filter="all">Все</button>
+        <button class="filter-pill" data-filter="income">🎨 Доход</button>
+        <button class="filter-pill" data-filter="family">🏠 На быт</button>
+        <button class="filter-pill" data-filter="personal">🛍️ Личное</button>
+      </div>
+
+      <div id="txListContainer" class="tx-list"></div>
+    </section>
+  </div>
+
+  <!-- FLOATING ACTION DOCK -->
+  <div class="bottom-dock-wrap">
+    <div class="bottom-dock">
+      <button class="dock-btn add-income" id="btnDockIncome">
+        <span class="dock-icon">＋</span>
+        <span>Заработок (50/50)</span>
+      </button>
+      <button class="dock-btn spend-family" id="btnDockFamily">
+        <span class="dock-icon">🏠</span>
+        <span>Взяли на быт</span>
+      </button>
+      <button class="dock-btn spend-personal" id="btnDockPersonal">
+        <span class="dock-icon">🛍️</span>
+        <span>Трата на личное</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT TRANSACTION MODAL -->
+  <div class="modal-backdrop" id="txModal">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="modal-header">
+        <div class="modal-title" id="txModalTitle">Новая запись</div>
+        <button class="close-btn" id="btnCloseTxModal">✕</button>
+      </div>
+
+      <div class="type-switcher">
+        <button type="button" class="type-tab income active" data-type="income">＋ Заработок</button>
+        <button type="button" class="type-tab family" data-type="family">🏠 На быт</button>
+        <button type="button" class="type-tab personal" data-type="personal">🛍️ Личное</button>
+      </div>
+
+      <form id="txForm">
+        <input type="hidden" id="txEditId" value="" />
+
+        <div class="form-group">
+          <label class="form-label" id="amountInputLabel" for="txAmountInput">Сумма заработка (разделится 50/50)</label>
+          <div class="amount-input-wrap">
+            <input
+              type="number"
+              inputmode="decimal"
+              step="0.01"
+              min="0.01"
+              id="txAmountInput"
+              class="amount-input"
+              placeholder="0"
+              required
+            />
+            <span class="amount-currency" id="modalCurrencySign">₽</span>
+          </div>
+        </div>
+
+        <!-- 50/50 Preview (Visible only for Income) -->
+        <div class="split-preview-box" id="splitPreviewBox">
+          <div class="split-preview-item family">
+            <span class="lbl">🏠 В копилку семьи (+50%):</span>
+            <span class="val" id="previewFamilyHalf">+0 ₽</span>
+          </div>
+          <div class="split-preview-item personal">
+            <span class="lbl">🎨 На личное жене (+50%):</span>
+            <span class="val" id="previewPersonalHalf">+0 ₽</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Быстрый выбор категории</label>
+          <div class="chips-wrap" id="quickChipsContainer"></div>
+          <input
+            type="text"
+            id="txNoteInput"
+            class="text-input"
+            placeholder="Описание (например: Картина на заказ)"
+            maxlength="80"
+          />
+        </div>
+
+        <button type="submit" class="submit-btn income" id="btnSubmitTx">
+          Добавить заработок 50/50
+        </button>
+        <button type="button" class="delete-tx-btn" id="btnDeleteTx" style="display: none;">
+          🗑 Удалить эту запись
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SETTINGS & BACKUP MODAL -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="modal-header">
+        <div class="modal-title">⚙️ Валюта карты и данные</div>
+        <button class="close-btn" id="btnCloseSettingsModal">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Валюта карты жены</label>
+        <div class="currency-grid" id="currencyGrid">
+          <button type="button" class="curr-option" data-curr="₽">₽ RUB</button>
+          <button type="button" class="curr-option" data-curr="$">$ USD</button>
+          <button type="button" class="curr-option" data-curr="€">€ EUR</button>
+          <button type="button" class="curr-option" data-curr="₸">₸ KZT</button>
+          <button type="button" class="curr-option" data-curr="BYN">BYN</button>
+          <button type="button" class="curr-option" data-curr="₴">₴ UAH</button>
+          <button type="button" class="curr-option" data-curr="₾">₾ GEL</button>
+          <button type="button" class="curr-option" data-curr="£">£ GBP</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Облачное автообновление (GitHub Pages)</label>
+        <div class="ota-box">
+          <div class="ota-top-row">
+            <div class="ota-title">☁️ Версия приложения</div>
+            <span class="ota-badge" id="otaVersionBadge">v1.1.0 (#2)</span>
+          </div>
+          <div class="ota-status" id="otaStatusText">
+            Автопроверка при запуске включена. Все записи бюджета сохраняются при обновлении.
+          </div>
+          <div class="ota-repo-row">
+            <input
+              type="text"
+              id="otaRepoInput"
+              class="ota-repo-input"
+              placeholder="k48uto/art-budget-50-50"
+              value="k48uto/art-budget-50-50"
+            />
+          </div>
+          <button type="button" class="ota-check-btn" id="btnCheckOtaUpdate">
+            <span id="otaBtnIcon">🔄</span>
+            <span id="otaBtnLabel">Проверить обновления сейчас</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Управление данными</label>
+        <div class="settings-actions">
+          <button type="button" class="sec-btn" id="btnCopyReportModal">
+            <span>📋 Скопировать текстовую сводку для жены</span>
+            <span>→</span>
+          </button>
+          <button type="button" class="sec-btn" id="btnExportBackup">
+            <span>💾 Сохранить резервную копию (JSON)</span>
+            <span>↓</span>
+          </button>
+          <button type="button" class="sec-btn" id="btnImportBackup">
+            <span>📂 Загрузить из резервной копии</span>
+            <span>↑</span>
+          </button>
+          <input type="file" id="importFileInput" accept=".json,application/json" style="display: none;" />
+          <button type="button" class="sec-btn danger" id="btnResetAll">
+            <span>🗑 Очистить всю историю с нуля</span>
+            <span>✕</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'art_budget_50_50_v1';
+      const OTA_REPO_KEY = 'art_budget_ota_repo_v1';
+      const APP_VERSION_CODE = 2;
+      const APP_VERSION_NAME = '1.1.0';
+
+      const QUICK_TAGS = {
+        income: [
+          '🎨 Картина на заказ',
+          '🖼️ Продажа готовой картины',
+          '✏️ Иллюстрация / Арт',
+          '👩‍🎨 Портрет на заказ',
+          '🖌️ Роспись / Дизайн'
+        ],
+        family: [
+          '🛒 Продукты и дом',
+          '🖼️ Холсты, краски, кисти',
+          '🍕 Доставка / Кафе вдвоём',
+          '💡 Коммуналка / Быт',
+          '🎁 Общая покупка в дом'
+        ],
+        personal: [
+          '💄 Косметика и уход',
+          '👗 Одежда и обувь',
+          '☕ Кафе / Посиделки с подругами',
+          '🎀 Личные хотелки',
+          '🎁 Подарки'
+        ]
+      };
+
+      let state = {
+        currency: '₽',
+        theme: 'dark',
+        filter: 'all',
+        transactions: []
+      };
+
+      // Load state
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.transactions)) {
+              state.currency = parsed.currency || '₽';
+              state.theme = parsed.theme || 'dark';
+              state.transactions = parsed.transactions;
+            }
+          }
+        } catch (e) {
+          console.error('Failed to load state', e);
+        }
+        applyTheme(state.theme);
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            currency: state.currency,
+            theme: state.theme,
+            transactions: state.transactions
+          }));
+        } catch (e) {
+          console.error('Failed to save state', e);
+        }
+      }
+
+      function applyTheme(theme) {
+        state.theme = theme;
+        document.documentElement.setAttribute('data-theme', theme);
+        if (document.body) document.body.setAttribute('data-theme', theme);
+        const btn = document.getElementById('btnTheme');
+        if (btn) btn.textContent = theme === 'dark' ? '🌙' : '☀️';
+      }
+
+      // Exact cents math to prevent floating point drift & odd-cent loss
+      function toCents(amount) {
+        return Math.round(Number(amount) * 100);
+      }
+
+      function splitCents5050(totalCents) {
+        // Odd cent goes to personal, or split evenly
+        const familyCents = Math.floor(totalCents / 2);
+        const personalCents = totalCents - familyCents;
+        return { familyCents, personalCents };
+      }
+
+      function formatMoney(cents, showPlus = false) {
+        const sign = cents < 0 ? '−' : (showPlus && cents > 0 ? '+' : '');
+        const absVal = Math.abs(cents) / 100;
+        const hasFraction = Math.abs(cents) % 100 !== 0;
+        const formatted = absVal.toLocaleString('ru-RU', {
+          minimumFractionDigits: hasFraction ? 2 : 0,
+          maximumFractionDigits: 2
+        });
+        return `${sign}${formatted} ${state.currency}`;
+      }
+
+      function computeTotals() {
+        let totalEarnedCents = 0;
+        let familyAllocatedCents = 0;
+        let personalAllocatedCents = 0;
+        let familySpentCents = 0;
+        let personalSpentCents = 0;
+
+        for (const tx of state.transactions) {
+          const c = Number(tx.amountCents) || 0;
+          if (tx.type === 'income') {
+            totalEarnedCents += c;
+            const fam = typeof tx.familyCents === 'number' ? tx.familyCents : Math.floor(c / 2);
+            const per = typeof tx.personalCents === 'number' ? tx.personalCents : (c - fam);
+            familyAllocatedCents += fam;
+            personalAllocatedCents += per;
+          } else if (tx.type === 'family') {
+            familySpentCents += c;
+          } else if (tx.type === 'personal') {
+            personalSpentCents += c;
+          }
+        }
+
+        const familyAvailableCents = familyAllocatedCents - familySpentCents;
+        const personalAvailableCents = personalAllocatedCents - personalSpentCents;
+        const totalSpentCents = familySpentCents + personalSpentCents;
+        const totalCardBalanceCents = totalEarnedCents - totalSpentCents;
+
+        return {
+          totalEarnedCents,
+          totalSpentCents,
+          totalCardBalanceCents,
+          familyAllocatedCents,
+          familySpentCents,
+          familyAvailableCents,
+          personalAllocatedCents,
+          personalSpentCents,
+          personalAvailableCents
+        };
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          t.classList.remove('show');
+        }, 2300);
+      }
+
+      function renderAll() {
+        const totals = computeTotals();
+
+        document.getElementById('totalCardBalance').textContent = formatMoney(totals.totalCardBalanceCents);
+        document.getElementById('totalEarnedVal').textContent = formatMoney(totals.totalEarnedCents);
+        document.getElementById('totalSpentVal').textContent = formatMoney(totals.totalSpentCents);
+
+        // Family bucket
+        const famAvailEl = document.getElementById('familyAvailableVal');
+        famAvailEl.textContent = formatMoney(totals.familyAvailableCents);
+        famAvailEl.classList.toggle('negative', totals.familyAvailableCents < 0);
+        document.getElementById('familyAllocatedVal').textContent = formatMoney(totals.familyAllocatedCents);
+        document.getElementById('familySpentVal').textContent = formatMoney(totals.familySpentCents);
+
+        const famPct = totals.familyAllocatedCents > 0
+          ? Math.max(0, Math.min(100, Math.round((totals.familyAvailableCents / totals.familyAllocatedCents) * 100)))
+          : 0;
+        document.getElementById('familyProgressBar').style.width = `${famPct}%`;
+
+        // Personal bucket
+        const perAvailEl = document.getElementById('personalAvailableVal');
+        perAvailEl.textContent = formatMoney(totals.personalAvailableCents);
+        perAvailEl.classList.toggle('negative', totals.personalAvailableCents < 0);
+        document.getElementById('personalAllocatedVal').textContent = formatMoney(totals.personalAllocatedCents);
+        document.getElementById('personalSpentVal').textContent = formatMoney(totals.personalSpentCents);
+
+        const perPct = totals.personalAllocatedCents > 0
+          ? Math.max(0, Math.min(100, Math.round((totals.personalAvailableCents / totals.personalAllocatedCents) * 100)))
+          : 0;
+        document.getElementById('personalProgressBar').style.width = `${perPct}%`;
+
+        // Smart Advisor Banner
+        const advIcon = document.getElementById('advisorIcon');
+        const advText = document.getElementById('advisorText');
+        if (state.transactions.length === 0) {
+          advIcon.textContent = '💡';
+          advText.innerHTML = 'Нажмите <strong>«＋ Заработок (50/50)»</strong> внизу экрана, когда жене придёт оплата за картину. Приложение само разделит сумму пополам на Быт и Личное.';
+        } else if (totals.familyAvailableCents < 0 && totals.personalAvailableCents >= 0) {
+          advIcon.textContent = '⚖️';
+          advText.innerHTML = `На быт и семью взято на <strong>${formatMoney(Math.abs(totals.familyAvailableCents))}</strong> больше семейного лимита (авансом из её половины). Следующий заказ автоматически выровняет баланс.`;
+        } else if (totals.personalAvailableCents < 0 && totals.familyAvailableCents >= 0) {
+          advIcon.textContent = '🎨';
+          advText.innerHTML = `Жена потратила на личное на <strong>${formatMoney(Math.abs(totals.personalAvailableCents))}</strong> больше своего лимита. Со следующего заказа эта сумма перекроется автоматически.`;
+        } else {
+          advIcon.textContent = '✅';
+          advText.innerHTML = `Баланс в полном порядке: с её карты можно смело брать до <strong>${formatMoney(totals.familyAvailableCents)}</strong> на семью/краски, а <strong>${formatMoney(totals.personalAvailableCents)}</strong> — неприкосновенно её личные.`;
+        }
+
+        // Modal currency sign
+        document.getElementById('modalCurrencySign').textContent = state.currency;
+
+        renderHistory();
+      }
+
+      function formatDate(isoStr) {
+        try {
+          const d = new Date(isoStr);
+          return d.toLocaleDateString('ru-RU', {
+            day: '2-digit',
+            month: 'short',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function renderHistory() {
+        const container = document.getElementById('txListContainer');
+        const filtered = state.transactions.filter(tx => {
+          if (state.filter === 'all') return true;
+          return tx.type === state.filter;
+        });
+
+        document.getElementById('txCountLabel').textContent = `${filtered.length} ${
+          filtered.length === 1 ? 'запись' : (filtered.length >= 2 && filtered.length <= 4 ? 'записи' : 'записей')
+        }`;
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-state-icon">🎨</div>
+              <h3>Пока нет записей</h3>
+              <p>Добавьте доход от картины или запишите трату с карты на быт или на личное.</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = filtered.map(tx => {
+          const isIncome = tx.type === 'income';
+          const isFamily = tx.type === 'family';
+          const icon = isIncome ? '🎨' : (isFamily ? '🏠' : '🛍️');
+          const typeLabel = isIncome ? 'Доход 50/50' : (isFamily ? 'Взято на быт' : 'Трата на личное');
+          const amountStr = formatMoney(tx.amountCents, isIncome);
+          const signPrefix = isIncome ? '' : '−';
+          const famHalf = typeof tx.familyCents === 'number' ? tx.familyCents : Math.floor(tx.amountCents / 2);
+
+          return `
+            <div class="tx-item" data-tx-id="${tx.id}">
+              <div class="tx-left">
+                <div class="tx-badge-icon ${tx.type}">${icon}</div>
+                <div class="tx-info">
+                  <div class="tx-title">${escapeHtml(tx.note || typeLabel)}</div>
+                  <div class="tx-sub">
+                    <span>${formatDate(tx.date)}</span>
+                    ${isIncome ? `<span class="tx-split-hint">по ${formatMoney(famHalf, true)} в оба конверта</span>` : ''}
+                  </div>
+                </div>
+              </div>
+              <div class="tx-right">
+                <div class="tx-amount ${tx.type}">${isIncome ? amountStr : signPrefix + formatMoney(tx.amountCents)}</div>
+                <div class="tx-type-label">${typeLabel}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.tx-item').forEach(el => {
+          el.addEventListener('click', () => {
+            const id = el.getAttribute('data-tx-id');
+            openTxModalForEdit(id);
+          });
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // MODAL LOGIC
+      let currentModalType = 'income';
+
+      function setModalType(type) {
+        currentModalType = type;
+        document.querySelectorAll('.type-tab').forEach(tab => {
+          tab.classList.toggle('active', tab.getAttribute('data-type') === type);
+        });
+
+        const labelEl = document.getElementById('amountInputLabel');
+        const splitBox = document.getElementById('splitPreviewBox');
+        const submitBtn = document.getElementById('btnSubmitTx');
+        const noteInput = document.getElementById('txNoteInput');
+        const isEditing = Boolean(document.getElementById('txEditId').value);
+
+        submitBtn.className = `submit-btn ${type}`;
+
+        if (type === 'income') {
+          labelEl.textContent = 'Сумма заработка с рисования (делится 50/50)';
+          splitBox.style.display = 'grid';
+          noteInput.placeholder = 'Например: Картина на заказ';
+          submitBtn.textContent = isEditing ? 'Сохранить изменения' : 'Добавить заработок 50/50';
+        } else if (type === 'family') {
+          labelEl.textContent = 'Сколько взяли с её карты на быт / семью / краски';
+          splitBox.style.display = 'none';
+          noteInput.placeholder = 'Например: Продукты домой / Холсты и краски';
+          submitBtn.textContent = isEditing ? 'Сохранить изменения' : 'Списать из бюджета «Быт и Семья»';
+        } else {
+          labelEl.textContent = 'Сколько она потратила с карты на личное';
+          splitBox.style.display = 'none';
+          noteInput.placeholder = 'Например: Косметика / Кафе с подругой';
+          submitBtn.textContent = isEditing ? 'Сохранить изменения' : 'Списать из бюджета «Личное»';
+        }
+
+        renderQuickChips(type);
+        updateSplitPreview();
+      }
+
+      function renderQuickChips(type) {
+        const chipsContainer = document.getElementById('quickChipsContainer');
+        const tags = QUICK_TAGS[type] || [];
+        const noteInput = document.getElementById('txNoteInput');
+
+        chipsContainer.innerHTML = tags.map(tag => `
+          <button type="button" class="chip-btn" data-tag="${escapeHtml(tag)}">${escapeHtml(tag)}</button>
+        `).join('');
+
+        chipsContainer.querySelectorAll('.chip-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const rawTag = btn.getAttribute('data-tag');
+            // Strip leading emoji
+            const cleanTag = rawTag.replace(/^[^\p{L}\p{N}]+\s*/u, '');
+            noteInput.value = cleanTag;
+            chipsContainer.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+          });
+        });
+      }
+
+      function updateSplitPreview() {
+        const val = parseFloat(document.getElementById('txAmountInput').value);
+        if (!val || val <= 0) {
+          document.getElementById('previewFamilyHalf').textContent = `+0 ${state.currency}`;
+          document.getElementById('previewPersonalHalf').textContent = `+0 ${state.currency}`;
+          return;
+        }
+        const totalCents = toCents(val);
+        const { familyCents, personalCents } = splitCents5050(totalCents);
+        document.getElementById('previewFamilyHalf').textContent = formatMoney(familyCents, true);
+        document.getElementById('previewPersonalHalf').textContent = formatMoney(personalCents, true);
+      }
+
+      function openTxModal(type = 'income') {
+        document.getElementById('txEditId').value = '';
+        document.getElementById('txModalTitle').textContent =
+          type === 'income' ? '🎨 Новый заработок' : (type === 'family' ? '🏠 Трата на быт и семью' : '🛍️ Трата на личное');
+        document.getElementById('txAmountInput').value = '';
+        document.getElementById('txNoteInput').value = '';
+        document.getElementById('btnDeleteTx').style.display = 'none';
+        setModalType(type);
+
+        document.getElementById('txModal').classList.add('open');
+        setTimeout(() => {
+          document.getElementById('txAmountInput').focus();
+        }, 120);
+      }
+
+      function openTxModalForEdit(txId) {
+        const tx = state.transactions.find(t => t.id === txId);
+        if (!tx) return;
+
+        document.getElementById('txEditId').value = tx.id;
+        document.getElementById('txModalTitle').textContent = '✏️ Редактировать запись';
+        document.getElementById('txAmountInput').value = (tx.amountCents / 100).toString();
+        document.getElementById('txNoteInput').value = tx.note || '';
+        document.getElementById('btnDeleteTx').style.display = 'block';
+        setModalType(tx.type);
+
+        document.getElementById('txModal').classList.add('open');
+      }
+
+      function closeTxModal() {
+        document.getElementById('txModal').classList.remove('open');
+        document.getElementById('txAmountInput').blur();
+      }
+
+      // SETTINGS MODAL
+      function openSettingsModal() {
+        document.querySelectorAll('.curr-option').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-curr') === state.currency);
+        });
+        document.getElementById('settingsModal').classList.add('open');
+      }
+
+      function closeSettingsModal() {
+        document.getElementById('settingsModal').classList.remove('open');
+      }
+
+      function buildTextSummary() {
+        const t = computeTotals();
+        return [
+          '🎨 Арт-Бюджет 50/50 (Карта жены):',
+          `💳 Всего остаток на карте: ${formatMoney(t.totalCardBalanceCents)}`,
+          `🏠 Доступно на быт и семью (50%): ${formatMoney(t.familyAvailableCents)} (потрачено: ${formatMoney(t.familySpentCents)})`,
+          `🛍️ Доступно на личное жене (50%): ${formatMoney(t.personalAvailableCents)} (потрачено: ${formatMoney(t.personalSpentCents)})`,
+          `📈 Всего заработано рисованием: ${formatMoney(t.totalEarnedCents)}`
+        ].join('\n');
+      }
+
+      function copySummaryToClipboard() {
+        const text = buildTextSummary();
+        if (window.AndroidBridge && typeof window.AndroidBridge.copyToClipboard === 'function') {
+          window.AndroidBridge.copyToClipboard(text);
+          showToast('📋 Сводка скопирована в буфер обмена');
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast('📋 Сводка скопирована в буфер обмена');
+          }).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('📋 Сводка скопирована в буфер обмена');
+      }
+
+      // EVENT LISTENERS
+      document.addEventListener('DOMContentLoaded', () => {
+        loadState();
+        renderAll();
+
+        // Bottom dock buttons
+        document.getElementById('btnDockIncome').addEventListener('click', () => openTxModal('income'));
+        document.getElementById('btnDockFamily').addEventListener('click', () => openTxModal('family'));
+        document.getElementById('btnDockPersonal').addEventListener('click', () => openTxModal('personal'));
+
+        // Quick bucket spend buttons
+        document.getElementById('btnQuickFamily').addEventListener('click', () => openTxModal('family'));
+        document.getElementById('btnQuickPersonal').addEventListener('click', () => openTxModal('personal'));
+
+        // Modal controls
+        document.getElementById('btnCloseTxModal').addEventListener('click', closeTxModal);
+        document.getElementById('txModal').addEventListener('click', (e) => {
+          if (e.target.id === 'txModal') closeTxModal();
+        });
+
+        document.querySelectorAll('.type-tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+            setModalType(tab.getAttribute('data-type'));
+          });
+        });
+
+        document.getElementById('txAmountInput').addEventListener('input', updateSplitPreview);
+
+        // Submit form
+        document.getElementById('txForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const rawVal = parseFloat(document.getElementById('txAmountInput').value);
+          if (!rawVal || rawVal <= 0) {
+            showToast('Введите сумму больше нуля');
+            return;
+          }
+
+          const amountCents = toCents(rawVal);
+          const noteRaw = document.getElementById('txNoteInput').value.trim();
+          const defaultNote = currentModalType === 'income'
+            ? 'Заказ по рисованию'
+            : (currentModalType === 'family' ? 'Трата на быт и семью' : 'Личная трата жены');
+          const note = noteRaw || defaultNote;
+
+          const editId = document.getElementById('txEditId').value;
+
+          if (editId) {
+            const idx = state.transactions.findIndex(t => t.id === editId);
+            if (idx !== -1) {
+              const updated = {
+                ...state.transactions[idx],
+                type: currentModalType,
+                amountCents,
+                note
+              };
+              if (currentModalType === 'income') {
+                const { familyCents, personalCents } = splitCents5050(amountCents);
+                updated.familyCents = familyCents;
+                updated.personalCents = personalCents;
+              } else {
+                delete updated.familyCents;
+                delete updated.personalCents;
+              }
+              state.transactions[idx] = updated;
+              showToast('Запись обновлена');
+            }
+          } else {
+            const newTx = {
+              id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+              type: currentModalType,
+              amountCents,
+              note,
+              date: new Date().toISOString()
+            };
+            if (currentModalType === 'income') {
+              const { familyCents, personalCents } = splitCents5050(amountCents);
+              newTx.familyCents = familyCents;
+              newTx.personalCents = personalCents;
+            }
+            state.transactions.unshift(newTx);
+            showToast(
+              currentModalType === 'income'
+                ? '🎨 Заработок разделён 50/50!'
+                : (currentModalType === 'family' ? '🏠 Списано из семейных 50%' : '🛍️ Списано из личных 50%')
+            );
+          }
+
+          saveState();
+          renderAll();
+          closeTxModal();
+        });
+
+        // Delete single transaction
+        document.getElementById('btnDeleteTx').addEventListener('click', () => {
+          const editId = document.getElementById('txEditId').value;
+          if (!editId) return;
+          state.transactions = state.transactions.filter(t => t.id !== editId);
+          saveState();
+          renderAll();
+          closeTxModal();
+          showToast('🗑 Запись удалена');
+        });
+
+        // Filter pills
+        document.querySelectorAll('.filter-pill').forEach(pill => {
+          pill.addEventListener('click', () => {
+            state.filter = pill.getAttribute('data-filter');
+            document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+            renderHistory();
+          });
+        });
+
+        // Theme switch
+        document.getElementById('btnTheme').addEventListener('click', () => {
+          const next = state.theme === 'dark' ? 'light' : 'dark';
+          applyTheme(next);
+          saveState();
+        });
+
+        // Copy summary
+        document.getElementById('btnShareSummary').addEventListener('click', copySummaryToClipboard);
+        document.getElementById('btnCopyReportModal').addEventListener('click', () => {
+          copySummaryToClipboard();
+          closeSettingsModal();
+        });
+
+        // Settings modal
+        document.getElementById('btnSettings').addEventListener('click', openSettingsModal);
+        document.getElementById('btnCloseSettingsModal').addEventListener('click', closeSettingsModal);
+        document.getElementById('settingsModal').addEventListener('click', (e) => {
+          if (e.target.id === 'settingsModal') closeSettingsModal();
+        });
+
+        document.querySelectorAll('.curr-option').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.currency = btn.getAttribute('data-curr');
+            document.querySelectorAll('.curr-option').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            saveState();
+            renderAll();
+            showToast(`Валюта изменена на ${state.currency}`);
+          });
+        });
+
+        // Export JSON backup
+        document.getElementById('btnExportBackup').addEventListener('click', () => {
+          const dataStr = JSON.stringify(state, null, 2);
+          if (window.AndroidBridge && typeof window.AndroidBridge.copyToClipboard === 'function') {
+            window.AndroidBridge.copyToClipboard(dataStr);
+            showToast('💾 JSON резервной копии скопирован в буфер');
+            return;
+          }
+          const blob = new Blob([dataStr], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `art-budget-50-50-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('💾 Резервная копия сохранена');
+        });
+
+        // Import JSON backup
+        document.getElementById('btnImportBackup').addEventListener('click', () => {
+          document.getElementById('importFileInput').click();
+        });
+
+        document.getElementById('importFileInput').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              if (parsed && Array.isArray(parsed.transactions)) {
+                state.currency = parsed.currency || state.currency;
+                state.transactions = parsed.transactions;
+                saveState();
+                renderAll();
+                closeSettingsModal();
+                showToast('📂 Данные успешно загружены');
+              } else {
+                showToast('Ошибка: неверный формат файла');
+              }
+            } catch (err) {
+              showToast('Ошибка чтения файла');
+            }
+          };
+          reader.readAsText(file);
+        });
+
+        // Reset all (two-tap confirmation so it works reliably in any Android WebView without popup blockers)
+        let resetConfirmPending = false;
+        let resetTimer = null;
+        const btnReset = document.getElementById('btnResetAll');
+        btnReset.addEventListener('click', () => {
+          if (!resetConfirmPending) {
+            resetConfirmPending = true;
+            btnReset.innerHTML = '<span>⚠️ Нажмите ещё раз для подтверждения очистки</span><span>!</span>';
+            clearTimeout(resetTimer);
+            resetTimer = setTimeout(() => {
+              resetConfirmPending = false;
+              btnReset.innerHTML = '<span>🗑 Очистить всю историю с нуля</span><span>✕</span>';
+            }, 3500);
+            return;
+          }
+          resetConfirmPending = false;
+          btnReset.innerHTML = '<span>🗑 Очистить всю историю с нуля</span><span>✕</span>';
+          state.transactions = [];
+          saveState();
+          renderAll();
+          closeSettingsModal();
+          showToast('История очищена');
+        });
+
+        // OTA Version & Auto-update bindings
+        const headerPill = document.getElementById('headerVersionPill');
+        const otaBadge = document.getElementById('otaVersionBadge');
+        const otaRepoInput = document.getElementById('otaRepoInput');
+        const btnCheckOta = document.getElementById('btnCheckOtaUpdate');
+
+        if (headerPill) {
+          headerPill.textContent = 'v' + APP_VERSION_NAME;
+          headerPill.addEventListener('click', openSettingsModal);
+        }
+        if (otaBadge) {
+          otaBadge.textContent = 'v' + APP_VERSION_NAME + ' (#' + APP_VERSION_CODE + ')';
+        }
+
+        const savedRepo = localStorage.getItem(OTA_REPO_KEY);
+        if (savedRepo && otaRepoInput) {
+          otaRepoInput.value = savedRepo;
+        }
+        if (otaRepoInput) {
+          otaRepoInput.addEventListener('change', () => {
+            const val = otaRepoInput.value.trim() || 'k48uto/art-budget-50-50';
+            otaRepoInput.value = val;
+            localStorage.setItem(OTA_REPO_KEY, val);
+          });
+        }
+
+        if (btnCheckOta) {
+          btnCheckOta.addEventListener('click', () => {
+            const repoVal = (otaRepoInput && otaRepoInput.value.trim()) || 'k48uto/art-budget-50-50';
+            localStorage.setItem(OTA_REPO_KEY, repoVal);
+            triggerOtaUpdateCheck(false, repoVal);
+          });
+        }
+      });
+
+      function triggerOtaUpdateCheck(silent, repoOrUrl) {
+        if (window.AndroidBridge && typeof window.AndroidBridge.checkForUpdates === 'function') {
+          window.AndroidBridge.checkForUpdates(Boolean(silent), repoOrUrl || 'k48uto/art-budget-50-50');
+          return;
+        }
+        // Web browser fallback check
+        if (!silent) {
+          window.__onOtaStatus('checking', 'Проверяем обновления на GitHub...', '');
+        }
+        const clean = (repoOrUrl || 'k48uto/art-budget-50-50').trim();
+        const url = clean.startsWith('http')
+          ? clean.replace(/\/$/, '') + '/version.json?t=' + Date.now()
+          : 'https://raw.githubusercontent.com/' + clean + '/main/www/version.json?t=' + Date.now();
+
+        fetch(url, { cache: 'no-store' })
+          .then(r => {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+          })
+          .then(data => {
+            if (data && Number(data.versionCode) > APP_VERSION_CODE) {
+              window.__onOtaStatus('downloading', 'Найдена версия v' + data.versionName + '! Перезагружаем...', data.versionName);
+              setTimeout(() => window.location.reload(), 900);
+            } else if (!silent) {
+              window.__onOtaStatus('up_to_date', 'У вас установлена самая свежая версия v' + APP_VERSION_NAME + ' (#' + APP_VERSION_CODE + ')', APP_VERSION_NAME);
+            }
+          })
+          .catch(() => {
+            if (!silent) {
+              window.__onOtaStatus('error', 'Репозиторий на GitHub пока не опубликован или нет сети', '');
+            }
+          });
+      }
+
+      window.__onOtaStatus = function (status, message) {
+        const statusEl = document.getElementById('otaStatusText');
+        const btnLabel = document.getElementById('otaBtnLabel');
+        const btnIcon = document.getElementById('otaBtnIcon');
+        if (statusEl && message) {
+          statusEl.textContent = message;
+        }
+        if (status === 'checking' || status === 'downloading') {
+          if (btnIcon) btnIcon.textContent = '⏳';
+          if (btnLabel) btnLabel.textContent = status === 'downloading' ? 'Скачиваем обновление...' : 'Проверяем GitHub...';
+        } else {
+          if (btnIcon) btnIcon.textContent = '🔄';
+          if (btnLabel) btnLabel.textContent = 'Проверить обновления сейчас';
+          if (message) showToast(message);
+        }
+      };
+
+      window.__onOtaApplied = function (message) {
+        if (message) {
+          showToast(message);
+        }
+      };
+
+      // Expose back-button handler for Android WebView hardware Back key
+      window.__handleAndroidBack = function () {
+        const txModal = document.getElementById('txModal');
+        const settingsModal = document.getElementById('settingsModal');
+        if (txModal.classList.contains('open')) {
+          closeTxModal();
+          return true;
+        }
+        if (settingsModal.classList.contains('open')) {
+          closeSettingsModal();
+          return true;
+        }
+        return false;
+      };
+    })();
+  </script>
+</body>
+</html>

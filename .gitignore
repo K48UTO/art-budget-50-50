@@ -1,0 +1,9 @@
+build/
+release/
+android-src/
+build-apk.ps1
+publish-update.ps1
+*.jks
+*.idsig
+*.tmp
+
