@@ -35,6 +35,14 @@
       --personal-bg: rgba(244, 63, 94, 0.12);
       --personal-grad: linear-gradient(135deg, rgba(244, 63, 94, 0.22) 0%, rgba(225, 29, 72, 0.07) 100%);
 
+      --gift-color: #ec4899;
+      --gift-light: #f472b6;
+      --gift-bg: rgba(236, 72, 153, 0.14);
+
+      --transfer-color: #0ea5e9;
+      --transfer-light: #38bdf8;
+      --transfer-bg: rgba(14, 165, 233, 0.14);
+
       --warning-color: #f59e0b;
       --danger-color: #ef4444;
       --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.42);
@@ -75,6 +83,14 @@
       --personal-glow: rgba(225, 29, 72, 0.18);
       --personal-bg: rgba(244, 63, 94, 0.11);
       --personal-grad: linear-gradient(135deg, rgba(244, 63, 94, 0.16) 0%, rgba(244, 63, 94, 0.04) 100%);
+
+      --gift-color: #db2777;
+      --gift-light: #be185d;
+      --gift-bg: rgba(219, 39, 119, 0.11);
+
+      --transfer-color: #0284c7;
+      --transfer-light: #0369a1;
+      --transfer-bg: rgba(2, 132, 199, 0.11);
 
       --shadow-lg: 0 14px 32px rgba(17, 24, 39, 0.12);
       --shadow-card: 0 4px 16px rgba(17, 24, 39, 0.06);
@@ -282,6 +298,15 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .hero-stats-row.has-direct {
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .hero-stats-row.has-direct .hero-stat-item span.val {
+      font-size: 13px;
+    }
+
     /* TWO ENVELOPES GRID (50/50 BUCKETS) */
     .buckets-grid {
       display: grid;
@@ -438,6 +463,21 @@
       justify-content: space-between;
     }
 
+    .bucket-meta-row.gift-row span:last-child {
+      color: var(--gift-light);
+      font-weight: 700;
+    }
+
+    .bucket-meta-row.family-topup-row span:last-child {
+      color: var(--family-light);
+      font-weight: 700;
+    }
+
+    .bucket-meta-row.transfer-row span:last-child {
+      color: var(--transfer-light);
+      font-weight: 700;
+    }
+
     .bucket-quick-spend {
       margin-top: 11px;
       width: 100%;
@@ -470,6 +510,80 @@
       background: rgba(244, 63, 94, 0.18);
       color: var(--personal-light);
       border: 1px solid rgba(244, 63, 94, 0.3);
+    }
+
+    /* QUICK ACTIONS STRIP (DIRECT GIFT & INTERNAL TRANSFER) */
+    .quick-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .quick-action-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 10px 11px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .quick-action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .quick-action-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .quick-action-icon.gift {
+      background: var(--gift-bg);
+      color: var(--gift-light);
+    }
+
+    .quick-action-icon.transfer {
+      background: var(--transfer-bg);
+      color: var(--transfer-light);
+    }
+
+    .quick-action-text {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .quick-action-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .quick-action-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* STATUS ADVISOR BANNER */
@@ -598,6 +712,21 @@
       color: var(--personal-light);
     }
 
+    .tx-badge-icon.personal_topup {
+      background: var(--gift-bg);
+      color: var(--gift-light);
+    }
+
+    .tx-badge-icon.family_topup {
+      background: var(--family-bg);
+      color: var(--family-light);
+    }
+
+    .tx-badge-icon.transfer {
+      background: var(--transfer-bg);
+      color: var(--transfer-light);
+    }
+
     .tx-info {
       min-width: 0;
       flex: 1;
@@ -631,6 +760,21 @@
       font-weight: 600;
     }
 
+    .tx-split-hint.gift {
+      color: var(--gift-light);
+      background: var(--gift-bg);
+    }
+
+    .tx-split-hint.family-topup {
+      color: var(--family-light);
+      background: var(--family-bg);
+    }
+
+    .tx-split-hint.transfer {
+      color: var(--transfer-light);
+      background: var(--transfer-bg);
+    }
+
     .tx-right {
       text-align: right;
       flex-shrink: 0;
@@ -655,6 +799,18 @@
 
     .tx-amount.personal {
       color: var(--personal-light);
+    }
+
+    .tx-amount.personal_topup {
+      color: var(--gift-light);
+    }
+
+    .tx-amount.family_topup {
+      color: var(--family-light);
+    }
+
+    .tx-amount.transfer {
+      color: var(--transfer-light);
     }
 
     .tx-type-label {
@@ -839,12 +995,12 @@
     /* TYPE SWITCHER INSIDE MODAL */
     .type-switcher {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
       background: var(--bg-primary);
       padding: 5px;
       border-radius: 14px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       border: 1px solid var(--border-subtle);
     }
 
@@ -852,16 +1008,33 @@
       border: none;
       background: transparent;
       color: var(--text-secondary);
-      padding: 8px 6px;
+      padding: 7px 4px;
       border-radius: 10px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      line-height: 1.15;
     }
 
+    .type-tab-icon {
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .type-tab.active.topup,
     .type-tab.active.income {
       background: var(--income-color);
+      color: #fff;
+    }
+
+    .type-tab.active.transfer {
+      background: var(--transfer-color);
       color: #fff;
     }
 
@@ -873,6 +1046,60 @@
     .type-tab.active.personal {
       background: var(--personal-color);
       color: #fff;
+    }
+
+    /* SUBMODE SEGMENTED SWITCHER */
+    .submode-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: var(--bg-primary);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .submode-switcher.two-col {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .submode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .submode-btn.active.income {
+      background: var(--income-bg);
+      color: var(--income-color);
+      box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.35);
+    }
+
+    .submode-btn.active.personal_topup {
+      background: var(--gift-bg);
+      color: var(--gift-light);
+      box-shadow: inset 0 0 0 1px rgba(236, 72, 153, 0.38);
+    }
+
+    .submode-btn.active.family_topup {
+      background: var(--family-bg);
+      color: var(--family-light);
+      box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.38);
+    }
+
+    .submode-btn.active.transfer {
+      background: var(--transfer-bg);
+      color: var(--transfer-light);
+      box-shadow: inset 0 0 0 1px rgba(14, 165, 233, 0.38);
     }
 
     .form-group {
@@ -958,6 +1185,38 @@
       color: var(--personal-light);
     }
 
+    .split-preview-item.muted span.val {
+      color: var(--text-muted);
+    }
+
+    .split-preview-item.gift span.val {
+      color: var(--gift-light);
+    }
+
+    .split-preview-item.transfer-out span.val {
+      color: var(--warning-color);
+    }
+
+    .split-preview-item.transfer-in span.val {
+      color: var(--transfer-light);
+    }
+
+    .split-preview-note {
+      grid-column: 1 / -1;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .split-preview-note.warn {
+      color: var(--warning-color);
+    }
+
     /* QUICK TAG CHIPS */
     .chips-wrap {
       display: flex;
@@ -1026,6 +1285,18 @@
 
     .submit-btn.personal {
       background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+    }
+
+    .submit-btn.personal_topup {
+      background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    }
+
+    .submit-btn.family_topup {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+
+    .submit-btn.transfer {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
     }
 
     .delete-tx-btn {
@@ -1232,7 +1503,7 @@
             <circle cx="16.5" cy="10.5" r="1.2" fill="currentColor"/>
           </svg>
         </div>
-        <span class="version-pill" id="headerVersionPill" title="Облачное автообновление">v1.1.2</span>
+        <span class="version-pill" id="headerVersionPill" title="Облачное автообновление">v1.1.3</span>
       </div>
 
       <div class="top-actions">
@@ -1251,13 +1522,17 @@
         <span class="rule-badge">Формула 50 / 50</span>
       </div>
       <div class="hero-balance" id="totalCardBalance">0 ₽</div>
-      <div class="hero-stats-row">
+      <div class="hero-stats-row" id="heroStatsRow">
         <div class="hero-stat-item">
-          <span>Всего заработано</span>
+          <span id="heroEarnedLabel">Всего заработано</span>
           <span class="val" id="totalEarnedVal">0 ₽</span>
         </div>
+        <div class="hero-stat-item" id="heroDirectStat" style="display: none; text-align: center;">
+          <span id="heroDirectLabel">Подарки</span>
+          <span class="val" id="totalDirectVal">0 ₽</span>
+        </div>
         <div class="hero-stat-item" style="text-align: right;">
-          <span>Всего потрачено с карты</span>
+          <span id="heroSpentLabel">Всего потрачено с карты</span>
           <span class="val" id="totalSpentVal">0 ₽</span>
         </div>
       </div>
@@ -1282,6 +1557,14 @@
             <div class="bucket-meta-row">
               <span>Начислено (50%):</span>
               <span id="familyAllocatedVal">0 ₽</span>
+            </div>
+            <div class="bucket-meta-row family-topup-row" id="familyDirectRow" style="display: none;">
+              <span>Без 50/50:</span>
+              <span id="familyDirectVal">+0 ₽</span>
+            </div>
+            <div class="bucket-meta-row transfer-row" id="familyTransferRow" style="display: none;">
+              <span>Переводы:</span>
+              <span id="familyTransferVal">0 ₽</span>
             </div>
             <div class="bucket-meta-row">
               <span>Взято на быт:</span>
@@ -1312,6 +1595,14 @@
               <span>Начислено (50%):</span>
               <span id="personalAllocatedVal">0 ₽</span>
             </div>
+            <div class="bucket-meta-row gift-row" id="personalDirectRow" style="display: none;">
+              <span>Подарки:</span>
+              <span id="personalDirectVal">+0 ₽</span>
+            </div>
+            <div class="bucket-meta-row transfer-row" id="personalTransferRow" style="display: none;">
+              <span>Переводы:</span>
+              <span id="personalTransferVal">0 ₽</span>
+            </div>
             <div class="bucket-meta-row">
               <span>Потрачено:</span>
               <span id="personalSpentVal">0 ₽</span>
@@ -1322,6 +1613,24 @@
           <span>− Записать трату</span>
         </button>
       </div>
+    </section>
+
+    <!-- QUICK ACTIONS: GIFT TOP-UP & INTERNAL TRANSFER -->
+    <section class="quick-actions-row">
+      <button type="button" class="quick-action-btn" id="btnQuickGift">
+        <span class="quick-action-icon gift">🎁</span>
+        <span class="quick-action-text">
+          <span class="quick-action-title">+ В личное</span>
+          <span class="quick-action-sub">подарок без 50/50</span>
+        </span>
+      </button>
+      <button type="button" class="quick-action-btn" id="btnQuickTransfer">
+        <span class="quick-action-icon transfer">⇄</span>
+        <span class="quick-action-text">
+          <span class="quick-action-title">Быт → Личное</span>
+          <span class="quick-action-sub">внутри карты</span>
+        </span>
+      </button>
     </section>
 
     <!-- TRANSACTION HISTORY -->
@@ -1370,9 +1679,33 @@
       </div>
 
       <div class="type-switcher">
-        <button type="button" class="type-tab income active" data-type="income">＋ Заработок</button>
-        <button type="button" class="type-tab family" data-type="family">🏠 На быт</button>
-        <button type="button" class="type-tab personal" data-type="personal">🛍️ Личное</button>
+        <button type="button" class="type-tab topup active" data-tab="topup">
+          <span class="type-tab-icon">＋</span>
+          <span>Пополнить</span>
+        </button>
+        <button type="button" class="type-tab transfer" data-tab="transfer">
+          <span class="type-tab-icon">⇄</span>
+          <span>Перевод</span>
+        </button>
+        <button type="button" class="type-tab family" data-tab="family">
+          <span class="type-tab-icon">🏠</span>
+          <span>− Быт</span>
+        </button>
+        <button type="button" class="type-tab personal" data-tab="personal">
+          <span class="type-tab-icon">🛍️</span>
+          <span>− Личное</span>
+        </button>
+      </div>
+
+      <div class="submode-switcher" id="topupModeSwitcher">
+        <button type="button" class="submode-btn income active" data-topup="income">50 / 50</button>
+        <button type="button" class="submode-btn personal_topup" data-topup="personal_topup">🎁 В личное</button>
+        <button type="button" class="submode-btn family_topup" data-topup="family_topup">🏠 На быт</button>
+      </div>
+
+      <div class="submode-switcher two-col" id="transferDirSwitcher" style="display: none;">
+        <button type="button" class="submode-btn transfer active" data-dir="family_to_personal">🏠 Быт → 🎨 Личное</button>
+        <button type="button" class="submode-btn transfer" data-dir="personal_to_family">🎨 Личное → 🏠 Быт</button>
       </div>
 
       <form id="txForm">
@@ -1395,16 +1728,17 @@
           </div>
         </div>
 
-        <!-- 50/50 Preview (Visible only for Income) -->
+        <!-- 50/50 / Top-up / Transfer Preview -->
         <div class="split-preview-box" id="splitPreviewBox">
-          <div class="split-preview-item family">
-            <span class="lbl">🏠 На быт и семью (+50%):</span>
-            <span class="val" id="previewFamilyHalf">+0 ₽</span>
+          <div class="split-preview-item family" id="previewLeftItem">
+            <span class="lbl" id="previewLeftLabel">🏠 На быт и семью (+50%):</span>
+            <span class="val" id="previewLeftVal">+0 ₽</span>
           </div>
-          <div class="split-preview-item personal">
-            <span class="lbl">🎨 На личное (+50%):</span>
-            <span class="val" id="previewPersonalHalf">+0 ₽</span>
+          <div class="split-preview-item personal" id="previewRightItem">
+            <span class="lbl" id="previewRightLabel">🎨 На личное (+50%):</span>
+            <span class="val" id="previewRightVal">+0 ₽</span>
           </div>
+          <div class="split-preview-note" id="previewMetaNote" style="display: none;"></div>
         </div>
 
         <div class="form-group">
@@ -1457,7 +1791,7 @@
         <div class="ota-box">
           <div class="ota-top-row">
             <div class="ota-title">☁️ Версия приложения</div>
-            <span class="ota-badge" id="otaVersionBadge">v1.1.2 (#4)</span>
+            <span class="ota-badge" id="otaVersionBadge">v1.1.3 (#5)</span>
           </div>
           <div class="ota-status" id="otaStatusText">
             Автопроверка при запуске включена. Все записи бюджета сохраняются при обновлении.
@@ -1507,11 +1841,14 @@
     (function () {
       const STORAGE_KEY = 'art_budget_50_50_v1';
       const OTA_REPO_KEY = 'art_budget_ota_repo_v1';
-      const APP_VERSION_CODE = 4;
-      const APP_VERSION_NAME = '1.1.2';
+      const APP_VERSION_CODE = 5;
+      const APP_VERSION_NAME = '1.1.3';
 
       const QUICK_TAGS = {
         income: [],
+        personal_topup: [],
+        family_topup: [],
+        transfer: [],
         family: [],
         personal: []
       };
@@ -1594,8 +1931,12 @@
 
       function computeTotals() {
         let totalEarnedCents = 0;
-        let familyAllocatedCents = 0;
-        let personalAllocatedCents = 0;
+        let familyFromIncomeCents = 0;
+        let personalFromIncomeCents = 0;
+        let familyDirectCents = 0;
+        let personalDirectCents = 0;
+        let familyTransferDeltaCents = 0;
+        let personalTransferDeltaCents = 0;
         let familySpentCents = 0;
         let personalSpentCents = 0;
 
@@ -1605,8 +1946,20 @@
             totalEarnedCents += c;
             const fam = typeof tx.familyCents === 'number' ? tx.familyCents : Math.floor(c / 2);
             const per = typeof tx.personalCents === 'number' ? tx.personalCents : (c - fam);
-            familyAllocatedCents += fam;
-            personalAllocatedCents += per;
+            familyFromIncomeCents += fam;
+            personalFromIncomeCents += per;
+          } else if (tx.type === 'personal_topup') {
+            personalDirectCents += c;
+          } else if (tx.type === 'family_topup') {
+            familyDirectCents += c;
+          } else if (tx.type === 'transfer') {
+            if (tx.direction === 'personal_to_family') {
+              familyTransferDeltaCents += c;
+              personalTransferDeltaCents -= c;
+            } else {
+              familyTransferDeltaCents -= c;
+              personalTransferDeltaCents += c;
+            }
           } else if (tx.type === 'family') {
             familySpentCents += c;
           } else if (tx.type === 'personal') {
@@ -1614,19 +1967,29 @@
           }
         }
 
-        const familyAvailableCents = familyAllocatedCents - familySpentCents;
-        const personalAvailableCents = personalAllocatedCents - personalSpentCents;
+        const totalDirectTopupCents = personalDirectCents + familyDirectCents;
+        const familyEffectiveBudgetCents = familyFromIncomeCents + familyDirectCents + familyTransferDeltaCents;
+        const personalEffectiveBudgetCents = personalFromIncomeCents + personalDirectCents + personalTransferDeltaCents;
+        const familyAvailableCents = familyEffectiveBudgetCents - familySpentCents;
+        const personalAvailableCents = personalEffectiveBudgetCents - personalSpentCents;
         const totalSpentCents = familySpentCents + personalSpentCents;
-        const totalCardBalanceCents = totalEarnedCents - totalSpentCents;
+        const totalCardBalanceCents = totalEarnedCents + totalDirectTopupCents - totalSpentCents;
 
         return {
           totalEarnedCents,
+          totalDirectTopupCents,
           totalSpentCents,
           totalCardBalanceCents,
-          familyAllocatedCents,
+          familyFromIncomeCents,
+          familyDirectCents,
+          familyTransferDeltaCents,
+          familyEffectiveBudgetCents,
           familySpentCents,
           familyAvailableCents,
-          personalAllocatedCents,
+          personalFromIncomeCents,
+          personalDirectCents,
+          personalTransferDeltaCents,
+          personalEffectiveBudgetCents,
           personalSpentCents,
           personalAvailableCents
         };
@@ -1649,15 +2012,43 @@
         document.getElementById('totalEarnedVal').textContent = formatMoney(totals.totalEarnedCents);
         document.getElementById('totalSpentVal').textContent = formatMoney(totals.totalSpentCents);
 
+        const heroStatsRow = document.getElementById('heroStatsRow');
+        const heroDirectStat = document.getElementById('heroDirectStat');
+        const heroEarnedLabel = document.getElementById('heroEarnedLabel');
+        const heroSpentLabel = document.getElementById('heroSpentLabel');
+        const heroDirectLabel = document.getElementById('heroDirectLabel');
+        if (totals.totalDirectTopupCents > 0) {
+          heroStatsRow.classList.add('has-direct');
+          heroDirectStat.style.display = 'flex';
+          document.getElementById('totalDirectVal').textContent = formatMoney(totals.totalDirectTopupCents);
+          heroDirectLabel.textContent = totals.familyDirectCents > 0 ? 'Без 50/50' : 'Подарки';
+          heroEarnedLabel.textContent = 'Заработано';
+          heroSpentLabel.textContent = 'Потрачено';
+        } else {
+          heroStatsRow.classList.remove('has-direct');
+          heroDirectStat.style.display = 'none';
+          heroEarnedLabel.textContent = 'Всего заработано';
+          heroSpentLabel.textContent = 'Всего потрачено с карты';
+        }
+
         // Family bucket
         const famAvailEl = document.getElementById('familyAvailableVal');
         famAvailEl.textContent = formatMoney(totals.familyAvailableCents);
         famAvailEl.classList.toggle('negative', totals.familyAvailableCents < 0);
-        document.getElementById('familyAllocatedVal').textContent = formatMoney(totals.familyAllocatedCents);
+        document.getElementById('familyAllocatedVal').textContent = formatMoney(totals.familyFromIncomeCents);
+
+        const famDirectRow = document.getElementById('familyDirectRow');
+        famDirectRow.style.display = totals.familyDirectCents > 0 ? 'flex' : 'none';
+        document.getElementById('familyDirectVal').textContent = formatMoney(totals.familyDirectCents, true);
+
+        const famTransferRow = document.getElementById('familyTransferRow');
+        famTransferRow.style.display = totals.familyTransferDeltaCents !== 0 ? 'flex' : 'none';
+        document.getElementById('familyTransferVal').textContent = formatMoney(totals.familyTransferDeltaCents, true);
+
         document.getElementById('familySpentVal').textContent = formatMoney(totals.familySpentCents);
 
-        const famPct = totals.familyAllocatedCents > 0
-          ? Math.max(0, Math.min(100, Math.round((totals.familyAvailableCents / totals.familyAllocatedCents) * 100)))
+        const famPct = totals.familyEffectiveBudgetCents > 0
+          ? Math.max(0, Math.min(100, Math.round((totals.familyAvailableCents / totals.familyEffectiveBudgetCents) * 100)))
           : 0;
         document.getElementById('familyProgressBar').style.width = `${famPct}%`;
 
@@ -1665,11 +2056,20 @@
         const perAvailEl = document.getElementById('personalAvailableVal');
         perAvailEl.textContent = formatMoney(totals.personalAvailableCents);
         perAvailEl.classList.toggle('negative', totals.personalAvailableCents < 0);
-        document.getElementById('personalAllocatedVal').textContent = formatMoney(totals.personalAllocatedCents);
+        document.getElementById('personalAllocatedVal').textContent = formatMoney(totals.personalFromIncomeCents);
+
+        const perDirectRow = document.getElementById('personalDirectRow');
+        perDirectRow.style.display = totals.personalDirectCents > 0 ? 'flex' : 'none';
+        document.getElementById('personalDirectVal').textContent = formatMoney(totals.personalDirectCents, true);
+
+        const perTransferRow = document.getElementById('personalTransferRow');
+        perTransferRow.style.display = totals.personalTransferDeltaCents !== 0 ? 'flex' : 'none';
+        document.getElementById('personalTransferVal').textContent = formatMoney(totals.personalTransferDeltaCents, true);
+
         document.getElementById('personalSpentVal').textContent = formatMoney(totals.personalSpentCents);
 
-        const perPct = totals.personalAllocatedCents > 0
-          ? Math.max(0, Math.min(100, Math.round((totals.personalAvailableCents / totals.personalAllocatedCents) * 100)))
+        const perPct = totals.personalEffectiveBudgetCents > 0
+          ? Math.max(0, Math.min(100, Math.round((totals.personalAvailableCents / totals.personalEffectiveBudgetCents) * 100)))
           : 0;
         document.getElementById('personalProgressBar').style.width = `${perPct}%`;
 
@@ -1697,6 +2097,13 @@
         const container = document.getElementById('txListContainer');
         const filtered = state.transactions.filter(tx => {
           if (state.filter === 'all') return true;
+          if (state.filter === 'income') return tx.type === 'income';
+          if (state.filter === 'family') {
+            return tx.type === 'family' || tx.type === 'family_topup' || tx.type === 'transfer';
+          }
+          if (state.filter === 'personal') {
+            return tx.type === 'personal' || tx.type === 'personal_topup' || tx.type === 'transfer';
+          }
           return tx.type === state.filter;
         });
 
@@ -1709,20 +2116,48 @@
             <div class="empty-state">
               <div class="empty-state-icon">🎨</div>
               <h3>Пока нет записей</h3>
-              <p>Добавьте доход или запишите трату на быт или на личное.</p>
+              <p>Добавьте доход, подарок или запишите трату на быт или на личное.</p>
             </div>
           `;
           return;
         }
 
         container.innerHTML = filtered.map(tx => {
-          const isIncome = tx.type === 'income';
-          const isFamily = tx.type === 'family';
-          const icon = isIncome ? '🎨' : (isFamily ? '🏠' : '🛍️');
-          const typeLabel = isIncome ? 'Доход 50/50' : (isFamily ? 'Взято на быт' : 'Трата на личное');
-          const amountStr = formatMoney(tx.amountCents, isIncome);
-          const signPrefix = isIncome ? '' : '−';
-          const famHalf = typeof tx.familyCents === 'number' ? tx.familyCents : Math.floor(tx.amountCents / 2);
+          let icon = '🛍️';
+          let typeLabel = 'Трата на личное';
+          let hintHtml = '';
+          let amountDisplay = `−${formatMoney(tx.amountCents)}`;
+
+          if (tx.type === 'income') {
+            const famHalf = typeof tx.familyCents === 'number' ? tx.familyCents : Math.floor(tx.amountCents / 2);
+            const perHalf = typeof tx.personalCents === 'number' ? tx.personalCents : (tx.amountCents - famHalf);
+            icon = '🎨';
+            typeLabel = 'Доход 50/50';
+            amountDisplay = formatMoney(tx.amountCents, true);
+            const splitDesc = famHalf === perHalf
+              ? `по ${formatMoney(famHalf, true)} в оба конверта`
+              : `${formatMoney(famHalf, true)} быт · ${formatMoney(perHalf, true)} личное`;
+            hintHtml = `<span class="tx-split-hint">${splitDesc}</span>`;
+          } else if (tx.type === 'personal_topup') {
+            icon = '🎁';
+            typeLabel = 'В личное (на карту)';
+            amountDisplay = formatMoney(tx.amountCents, true);
+            hintHtml = `<span class="tx-split-hint gift">100% в личное · без 50/50</span>`;
+          } else if (tx.type === 'family_topup') {
+            icon = '🏠';
+            typeLabel = 'На быт (на карту)';
+            amountDisplay = formatMoney(tx.amountCents, true);
+            hintHtml = `<span class="tx-split-hint family-topup">100% на быт · без 50/50</span>`;
+          } else if (tx.type === 'transfer') {
+            const isReverse = tx.direction === 'personal_to_family';
+            icon = '⇄';
+            typeLabel = 'Перевод внутри карты';
+            amountDisplay = `⇄ ${formatMoney(tx.amountCents)}`;
+            hintHtml = `<span class="tx-split-hint transfer">${isReverse ? 'Личное → Быт' : 'Быт → Личное'}</span>`;
+          } else if (tx.type === 'family') {
+            icon = '🏠';
+            typeLabel = 'Взято на быт';
+          }
 
           return `
             <div class="tx-item" data-tx-id="${tx.id}">
@@ -1732,12 +2167,12 @@
                   <div class="tx-title">${escapeHtml(tx.note || typeLabel)}</div>
                   <div class="tx-sub">
                     <span>${formatDate(tx.date)}</span>
-                    ${isIncome ? `<span class="tx-split-hint">по ${formatMoney(famHalf, true)} в оба конверта</span>` : ''}
+                    ${hintHtml}
                   </div>
                 </div>
               </div>
               <div class="tx-right">
-                <div class="tx-amount ${tx.type}">${isIncome ? amountStr : signPrefix + formatMoney(tx.amountCents)}</div>
+                <div class="tx-amount ${tx.type}">${amountDisplay}</div>
                 <div class="tx-type-label">${typeLabel}</div>
               </div>
             </div>
@@ -1761,40 +2196,94 @@
       }
 
       // MODAL LOGIC
-      let currentModalType = 'income';
+      let currentModalTab = 'topup';
+      let currentTopupType = 'income';
+      let currentTransferDir = 'family_to_personal';
 
-      function setModalType(type) {
-        currentModalType = type;
+      function getActiveTxType() {
+        return currentModalTab === 'topup' ? currentTopupType : currentModalTab;
+      }
+
+      function updateModalUI() {
+        const activeType = getActiveTxType();
+        const isEditing = Boolean(document.getElementById('txEditId').value);
+
         document.querySelectorAll('.type-tab').forEach(tab => {
-          tab.classList.toggle('active', tab.getAttribute('data-type') === type);
+          tab.classList.toggle('active', tab.getAttribute('data-tab') === currentModalTab);
         });
 
+        const topupSwitcher = document.getElementById('topupModeSwitcher');
+        const transferSwitcher = document.getElementById('transferDirSwitcher');
+        topupSwitcher.style.display = currentModalTab === 'topup' ? 'grid' : 'none';
+        transferSwitcher.style.display = currentModalTab === 'transfer' ? 'grid' : 'none';
+
+        topupSwitcher.querySelectorAll('.submode-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-topup') === currentTopupType);
+        });
+        transferSwitcher.querySelectorAll('.submode-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-dir') === currentTransferDir);
+        });
+
+        const titleEl = document.getElementById('txModalTitle');
         const labelEl = document.getElementById('amountInputLabel');
         const splitBox = document.getElementById('splitPreviewBox');
         const submitBtn = document.getElementById('btnSubmitTx');
         const noteInput = document.getElementById('txNoteInput');
-        const isEditing = Boolean(document.getElementById('txEditId').value);
 
-        submitBtn.className = `submit-btn ${type}`;
+        submitBtn.className = `submit-btn ${activeType}`;
 
-        if (type === 'income') {
+        if (activeType === 'income') {
+          if (!isEditing) titleEl.textContent = '🎨 Новый заработок';
           labelEl.textContent = 'Сумма заработка (делится 50/50)';
           splitBox.style.display = 'grid';
           noteInput.placeholder = 'Комментарий (необязательно)';
           submitBtn.textContent = isEditing ? 'Сохранить изменения' : 'Добавить заработок 50/50';
-        } else if (type === 'family') {
+        } else if (activeType === 'personal_topup') {
+          if (!isEditing) titleEl.textContent = '🎁 В личное (без 50/50)';
+          labelEl.textContent = 'Сумма на карту (100% в личное)';
+          splitBox.style.display = 'grid';
+          noteInput.placeholder = 'Например: От мамы / Подарок на ДР';
+          submitBtn.textContent = isEditing ? 'Сохранить изменения' : 'Зачислить в «Личное» без деления';
+        } else if (activeType === 'family_topup') {
+          if (!isEditing) titleEl.textContent = '🏠 На быт (без 50/50)';
+          labelEl.textContent = 'Сумма на карту (100% на быт)';
+          splitBox.style.display = 'grid';
+          noteInput.placeholder = 'Например: Возврат / Пополнение быта';
+          submitBtn.textContent = isEditing ? 'Сохранить изменения' : 'Зачислить на «Быт» без деления';
+        } else if (activeType === 'transfer') {
+          const totals = computeTotals();
+          const isReverse = currentTransferDir === 'personal_to_family';
+          if (!isEditing) {
+            titleEl.textContent = isReverse ? '⇄ Из личного в быт' : '⇄ Из быта в личное';
+            const avail = isReverse ? totals.personalAvailableCents : totals.familyAvailableCents;
+            labelEl.textContent = isReverse
+              ? `Из личного в быт (доступно: ${formatMoney(avail)})`
+              : `Из быта в личное (доступно: ${formatMoney(avail)})`;
+          } else {
+            labelEl.textContent = isReverse
+              ? 'Сумма перевода из личного в быт'
+              : 'Сумма перевода из быта в личное';
+          }
+          splitBox.style.display = 'grid';
+          noteInput.placeholder = isReverse ? 'Например: На общие нужды' : 'Например: Поощрение / Бонус';
+          submitBtn.textContent = isEditing
+            ? 'Сохранить изменения'
+            : (isReverse ? 'Перевести в «Быт»' : 'Перевести в «Личное»');
+        } else if (activeType === 'family') {
+          if (!isEditing) titleEl.textContent = '🏠 Трата на быт и семью';
           labelEl.textContent = 'Сумма траты на быт и семью';
           splitBox.style.display = 'none';
           noteInput.placeholder = 'Комментарий (необязательно)';
           submitBtn.textContent = isEditing ? 'Сохранить изменения' : 'Списать из бюджета «Быт и Семья»';
         } else {
+          if (!isEditing) titleEl.textContent = '🛍️ Трата на личное';
           labelEl.textContent = 'Сумма траты на личное';
           splitBox.style.display = 'none';
           noteInput.placeholder = 'Комментарий (необязательно)';
           submitBtn.textContent = isEditing ? 'Сохранить изменения' : 'Списать из бюджета «Личное»';
         }
 
-        renderQuickChips(type);
+        renderQuickChips(activeType);
         updateSplitPreview();
       }
 
@@ -1820,26 +2309,97 @@
       }
 
       function updateSplitPreview() {
-        const val = parseFloat(document.getElementById('txAmountInput').value);
-        if (!val || val <= 0) {
-          document.getElementById('previewFamilyHalf').textContent = `+0 ${state.currency}`;
-          document.getElementById('previewPersonalHalf').textContent = `+0 ${state.currency}`;
-          return;
+        const activeType = getActiveTxType();
+        if (activeType === 'family' || activeType === 'personal') return;
+
+        const rawVal = parseFloat(document.getElementById('txAmountInput').value);
+        const totalCents = rawVal > 0 ? toCents(rawVal) : 0;
+        const isEditing = Boolean(document.getElementById('txEditId').value);
+
+        const leftItem = document.getElementById('previewLeftItem');
+        const rightItem = document.getElementById('previewRightItem');
+        const leftLabel = document.getElementById('previewLeftLabel');
+        const leftVal = document.getElementById('previewLeftVal');
+        const rightLabel = document.getElementById('previewRightLabel');
+        const rightVal = document.getElementById('previewRightVal');
+        const metaNote = document.getElementById('previewMetaNote');
+
+        metaNote.className = 'split-preview-note';
+
+        if (activeType === 'income') {
+          const { familyCents, personalCents } = splitCents5050(totalCents);
+          leftItem.className = 'split-preview-item family';
+          rightItem.className = 'split-preview-item personal';
+          leftLabel.textContent = '🏠 На быт (+50%):';
+          leftVal.textContent = totalCents > 0 ? formatMoney(familyCents, true) : `+0 ${state.currency}`;
+          rightLabel.textContent = '🎨 На личное (+50%):';
+          rightVal.textContent = totalCents > 0 ? formatMoney(personalCents, true) : `+0 ${state.currency}`;
+          metaNote.style.display = 'none';
+        } else if (activeType === 'personal_topup') {
+          leftItem.className = 'split-preview-item muted';
+          rightItem.className = 'split-preview-item gift';
+          leftLabel.textContent = '🏠 На быт:';
+          leftVal.textContent = `0 ${state.currency}`;
+          rightLabel.textContent = '🎁 В личное (+100%):';
+          rightVal.textContent = totalCents > 0 ? formatMoney(totalCents, true) : `+0 ${state.currency}`;
+          metaNote.style.display = 'flex';
+          metaNote.textContent = totalCents > 0
+            ? `💳 На карту +${formatMoney(totalCents)} · не идёт в заработок 50/50`
+            : `💳 На карту +0 ${state.currency} · не идёт в заработок 50/50`;
+        } else if (activeType === 'family_topup') {
+          leftItem.className = 'split-preview-item family';
+          rightItem.className = 'split-preview-item muted';
+          leftLabel.textContent = '🏠 На быт (+100%):';
+          leftVal.textContent = totalCents > 0 ? formatMoney(totalCents, true) : `+0 ${state.currency}`;
+          rightLabel.textContent = '🎨 На личное:';
+          rightVal.textContent = `0 ${state.currency}`;
+          metaNote.style.display = 'flex';
+          metaNote.textContent = totalCents > 0
+            ? `💳 На карту +${formatMoney(totalCents)} · не идёт в заработок 50/50`
+            : `💳 На карту +0 ${state.currency} · не идёт в заработок 50/50`;
+        } else if (activeType === 'transfer') {
+          const totals = computeTotals();
+          const isReverse = currentTransferDir === 'personal_to_family';
+          const sourceAvailCents = isReverse ? totals.personalAvailableCents : totals.familyAvailableCents;
+          const sourceName = isReverse ? 'Личное' : 'Быт и семья';
+
+          if (isReverse) {
+            leftItem.className = 'split-preview-item transfer-in';
+            rightItem.className = 'split-preview-item transfer-out';
+            leftLabel.textContent = '🏠 Быт и семья:';
+            leftVal.textContent = totalCents > 0 ? formatMoney(totalCents, true) : `+0 ${state.currency}`;
+            rightLabel.textContent = '🎨 Личное:';
+            rightVal.textContent = totalCents > 0 ? `−${formatMoney(totalCents)}` : `−0 ${state.currency}`;
+          } else {
+            leftItem.className = 'split-preview-item transfer-out';
+            rightItem.className = 'split-preview-item transfer-in';
+            leftLabel.textContent = '🏠 Быт и семья:';
+            leftVal.textContent = totalCents > 0 ? `−${formatMoney(totalCents)}` : `−0 ${state.currency}`;
+            rightLabel.textContent = '🎨 Личное:';
+            rightVal.textContent = totalCents > 0 ? formatMoney(totalCents, true) : `+0 ${state.currency}`;
+          }
+
+          metaNote.style.display = 'flex';
+          if (!isEditing && totalCents > sourceAvailCents) {
+            metaNote.className = 'split-preview-note warn';
+            metaNote.textContent = `⚠️ В «${sourceName}» станет ${formatMoney(sourceAvailCents - totalCents)} · карта без изменений`;
+          } else {
+            metaNote.textContent = isEditing
+              ? '💳 Остаток на карте не меняется при переводе'
+              : `💳 Остаток на карте не изменится (${formatMoney(totals.totalCardBalanceCents)})`;
+          }
         }
-        const totalCents = toCents(val);
-        const { familyCents, personalCents } = splitCents5050(totalCents);
-        document.getElementById('previewFamilyHalf').textContent = formatMoney(familyCents, true);
-        document.getElementById('previewPersonalHalf').textContent = formatMoney(personalCents, true);
       }
 
-      function openTxModal(type = 'income') {
+      function openTxModal(tab = 'topup', opts = {}) {
         document.getElementById('txEditId').value = '';
-        document.getElementById('txModalTitle').textContent =
-          type === 'income' ? '🎨 Новый заработок' : (type === 'family' ? '🏠 Трата на быт и семью' : '🛍️ Трата на личное');
+        currentModalTab = tab;
+        currentTopupType = opts.topupType || 'income';
+        currentTransferDir = opts.transferDir || 'family_to_personal';
         document.getElementById('txAmountInput').value = '';
         document.getElementById('txNoteInput').value = '';
         document.getElementById('btnDeleteTx').style.display = 'none';
-        setModalType(type);
+        updateModalUI();
 
         document.getElementById('txModal').classList.add('open');
         setTimeout(() => {
@@ -1856,7 +2416,17 @@
         document.getElementById('txAmountInput').value = (tx.amountCents / 100).toString();
         document.getElementById('txNoteInput').value = tx.note || '';
         document.getElementById('btnDeleteTx').style.display = 'block';
-        setModalType(tx.type);
+
+        if (tx.type === 'income' || tx.type === 'personal_topup' || tx.type === 'family_topup') {
+          currentModalTab = 'topup';
+          currentTopupType = tx.type;
+        } else if (tx.type === 'transfer') {
+          currentModalTab = 'transfer';
+          currentTransferDir = tx.direction === 'personal_to_family' ? 'personal_to_family' : 'family_to_personal';
+        } else {
+          currentModalTab = tx.type === 'family' ? 'family' : 'personal';
+        }
+        updateModalUI();
 
         document.getElementById('txModal').classList.add('open');
       }
@@ -1880,13 +2450,24 @@
 
       function buildTextSummary() {
         const t = computeTotals();
-        return [
+        const lines = [
           '📊 Бюджет 50/50:',
           `💳 Всего остаток на карте: ${formatMoney(t.totalCardBalanceCents)}`,
-          `🏠 Доступно на быт и семью (50%): ${formatMoney(t.familyAvailableCents)} (потрачено: ${formatMoney(t.familySpentCents)})`,
-          `🛍️ Доступно на личное (50%): ${formatMoney(t.personalAvailableCents)} (потрачено: ${formatMoney(t.personalSpentCents)})`,
-          `📈 Всего заработано: ${formatMoney(t.totalEarnedCents)}`
-        ].join('\n');
+          `🏠 Доступно на быт и семью: ${formatMoney(t.familyAvailableCents)} (потрачено: ${formatMoney(t.familySpentCents)})`,
+          `🛍️ Доступно на личное: ${formatMoney(t.personalAvailableCents)} (потрачено: ${formatMoney(t.personalSpentCents)})`,
+          `📈 Всего заработано (50/50): ${formatMoney(t.totalEarnedCents)}`
+        ];
+        if (t.totalDirectTopupCents > 0) {
+          lines.push(`🎁 Пополнено без 50/50: ${formatMoney(t.totalDirectTopupCents)}`);
+        }
+        if (t.personalTransferDeltaCents !== 0) {
+          lines.push(
+            t.personalTransferDeltaCents > 0
+              ? `⇄ Переведено из быта в личное: ${formatMoney(t.personalTransferDeltaCents)}`
+              : `⇄ Переведено из личного в быт: ${formatMoney(Math.abs(t.personalTransferDeltaCents))}`
+          );
+        }
+        return lines.join('\n');
       }
 
       function copySummaryToClipboard() {
@@ -1921,13 +2502,15 @@
         renderAll();
 
         // Bottom dock buttons
-        document.getElementById('btnDockIncome').addEventListener('click', () => openTxModal('income'));
+        document.getElementById('btnDockIncome').addEventListener('click', () => openTxModal('topup', { topupType: 'income' }));
         document.getElementById('btnDockFamily').addEventListener('click', () => openTxModal('family'));
         document.getElementById('btnDockPersonal').addEventListener('click', () => openTxModal('personal'));
 
-        // Quick bucket spend buttons
+        // Quick bucket spend & action buttons
         document.getElementById('btnQuickFamily').addEventListener('click', () => openTxModal('family'));
         document.getElementById('btnQuickPersonal').addEventListener('click', () => openTxModal('personal'));
+        document.getElementById('btnQuickGift').addEventListener('click', () => openTxModal('topup', { topupType: 'personal_topup' }));
+        document.getElementById('btnQuickTransfer').addEventListener('click', () => openTxModal('transfer', { transferDir: 'family_to_personal' }));
 
         // Modal controls
         document.getElementById('btnCloseTxModal').addEventListener('click', closeTxModal);
@@ -1937,7 +2520,22 @@
 
         document.querySelectorAll('.type-tab').forEach(tab => {
           tab.addEventListener('click', () => {
-            setModalType(tab.getAttribute('data-type'));
+            currentModalTab = tab.getAttribute('data-tab');
+            updateModalUI();
+          });
+        });
+
+        document.querySelectorAll('#topupModeSwitcher .submode-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentTopupType = btn.getAttribute('data-topup');
+            updateModalUI();
+          });
+        });
+
+        document.querySelectorAll('#transferDirSwitcher .submode-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentTransferDir = btn.getAttribute('data-dir');
+            updateModalUI();
           });
         });
 
@@ -1952,11 +2550,22 @@
             return;
           }
 
+          const txType = getActiveTxType();
           const amountCents = toCents(rawVal);
           const noteRaw = document.getElementById('txNoteInput').value.trim();
-          const defaultNote = currentModalType === 'income'
-            ? 'Доход 50/50'
-            : (currentModalType === 'family' ? 'Трата на быт' : 'Личная трата');
+
+          let defaultNote = 'Личная трата';
+          if (txType === 'income') {
+            defaultNote = 'Доход 50/50';
+          } else if (txType === 'personal_topup') {
+            defaultNote = 'Подарок в личное';
+          } else if (txType === 'family_topup') {
+            defaultNote = 'Пополнение на быт';
+          } else if (txType === 'transfer') {
+            defaultNote = currentTransferDir === 'personal_to_family' ? 'Из личного в быт' : 'Из быта в личное';
+          } else if (txType === 'family') {
+            defaultNote = 'Трата на быт';
+          }
           const note = noteRaw || defaultNote;
 
           const editId = document.getElementById('txEditId').value;
@@ -1966,17 +2575,23 @@
             if (idx !== -1) {
               const updated = {
                 ...state.transactions[idx],
-                type: currentModalType,
+                type: txType,
                 amountCents,
                 note
               };
-              if (currentModalType === 'income') {
+              if (txType === 'income') {
                 const { familyCents, personalCents } = splitCents5050(amountCents);
                 updated.familyCents = familyCents;
                 updated.personalCents = personalCents;
+                delete updated.direction;
+              } else if (txType === 'transfer') {
+                updated.direction = currentTransferDir;
+                delete updated.familyCents;
+                delete updated.personalCents;
               } else {
                 delete updated.familyCents;
                 delete updated.personalCents;
+                delete updated.direction;
               }
               state.transactions[idx] = updated;
               showToast('Запись обновлена');
@@ -1984,22 +2599,35 @@
           } else {
             const newTx = {
               id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-              type: currentModalType,
+              type: txType,
               amountCents,
               note,
               date: new Date().toISOString()
             };
-            if (currentModalType === 'income') {
+            if (txType === 'income') {
               const { familyCents, personalCents } = splitCents5050(amountCents);
               newTx.familyCents = familyCents;
               newTx.personalCents = personalCents;
+            } else if (txType === 'transfer') {
+              newTx.direction = currentTransferDir;
             }
             state.transactions.unshift(newTx);
-            showToast(
-              currentModalType === 'income'
-                ? '🎨 Заработок разделён 50/50!'
-                : (currentModalType === 'family' ? '🏠 Списано из семейных 50%' : '🛍️ Списано из личных 50%')
-            );
+
+            let toastMsg = '🛍️ Списано из личного';
+            if (txType === 'income') {
+              toastMsg = '🎨 Заработок разделён 50/50!';
+            } else if (txType === 'personal_topup') {
+              toastMsg = '🎁 Зачислено в личное без 50/50!';
+            } else if (txType === 'family_topup') {
+              toastMsg = '🏠 Зачислено на быт без 50/50!';
+            } else if (txType === 'transfer') {
+              toastMsg = currentTransferDir === 'personal_to_family'
+                ? '⇄ Переведено из личного в быт!'
+                : '⇄ Переведено из быта в личное!';
+            } else if (txType === 'family') {
+              toastMsg = '🏠 Списано из семейных 50%';
+            }
+            showToast(toastMsg);
           }
 
           saveState();
